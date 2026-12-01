@@ -17,7 +17,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Tuesday, December 1, 2026 @ 12:52:14 ET
+ *  Date: Tuesday, December 1, 2026 @ 13:16:57 ET
  *  By: nick
  *  ENGrid styles: v0.28.14
  *  ENGrid scripts: v0.28.14
@@ -28459,12 +28459,12 @@ class InformMethod {
   }
   sync() {
     const selected = Array.from(this.radios).find(radio => radio.checked);
-    if (!selected || selected.value !== "ecard" && selected.value !== "mail") {
+    if (!selected || selected.value !== "ecard" && selected.value !== "mail" && selected.value !== "none") {
       this.app.setBodyData("inmem-method", "");
       return;
     }
     const method = selected.value;
-    this.app.setBodyData("inmem-method", method);
+    this.app.setBodyData("inmem-method", method === "none" ? "" : method);
     const checkbox = document.querySelector("#en__field_embedded-ecard");
     const shouldBeChecked = method === "ecard";
     if (!checkbox || checkbox.checked === shouldBeChecked) return;

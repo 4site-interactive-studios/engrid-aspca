@@ -22,14 +22,16 @@ export class InformMethod {
     const selected = Array.from(this.radios).find((radio) => radio.checked);
     if (
       !selected ||
-      (selected.value !== "ecard" && selected.value !== "mail")
+      (selected.value !== "ecard" &&
+        selected.value !== "mail" &&
+        selected.value !== "none")
     ) {
       this.app.setBodyData("inmem-method", "");
       return;
     }
 
     const method = selected.value;
-    this.app.setBodyData("inmem-method", method);
+    this.app.setBodyData("inmem-method", method === "none" ? "" : method);
 
     const checkbox = document.querySelector<HTMLInputElement>(
       "#en__field_embedded-ecard"
