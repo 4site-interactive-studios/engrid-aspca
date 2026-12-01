@@ -17,7 +17,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Monday, November 30, 2026 @ 09:58:24 ET
+ *  Date: Tuesday, December 1, 2026 @ 12:52:14 ET
  *  By: nick
  *  ENGrid styles: v0.28.14
  *  ENGrid scripts: v0.28.14
@@ -28449,7 +28449,7 @@ class InformMethod {
     _defineProperty(this, "app", void 0);
     _defineProperty(this, "radios", void 0);
     this.app = app;
-    this.radios = document.querySelectorAll('input[name="supporter.questions.36584"]');
+    this.radios = document.querySelectorAll('input[name="transaction.trbopts"]');
     console.log("InformMethod initialized with radios:", this.radios);
     if (!this.radios.length) return;
     this.radios.forEach(radio => {

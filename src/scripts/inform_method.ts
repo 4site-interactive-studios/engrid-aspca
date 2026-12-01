@@ -7,7 +7,7 @@ export class InformMethod {
   constructor(app: typeof App) {
     this.app = app;
     this.radios = document.querySelectorAll<HTMLInputElement>(
-      'input[name="supporter.questions.36584"]'
+      'input[name="transaction.trbopts"]'
     );
     console.log("InformMethod initialized with radios:", this.radios);
     if (!this.radios.length) return;
