@@ -5,6 +5,8 @@
   --color_orange: #f75f00;
   --color_navy: #002e4d;
   --color_blue: #0089e5;
+  --color_tertiary: #005e9e;
+  --color_tertiary-light: #e5f3fc;
   --color_gray: #cfcfcf;
   --color_light-gray: #dddddd;
   --color_black: #363636;
@@ -121,6 +123,178 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer]
 }
 
 [data-engrid-theme="aspca"] {
+  &[data-engrid-subtheme="p2"] {
+    --root_font-size: 16px;
+    --p_font-size: 16px;
+
+    --h1_font-size: 30px;
+    --h1_line-height: 120%;
+    --h1_color: var(--color_orange);
+
+    --h2_font-size: 22px;
+    --h2_line-height: 140%;
+    --h2_color: var(--color_black);
+
+    --input_border-radius: 1000px;
+    --input_padding: 20px 28px;
+    --input_line-height: 150%;
+    --label_font-size: 12px;
+    --label_font-weight: bold;
+    --label_letter-spacing: 7%;
+    --label_line-height: 140%;
+    --label_text-transform: uppercase;
+    --checkbox_border-radius: 4px;
+    --checkbox_border-width: 1px;
+    --checkbox_border-color: #8f8f8f;
+
+    --engrid__body-headerOutside_margin: 80px 0 0 0;
+    --engrid__body-footerOutside_margin: 0 0 80px 0;
+    --engrid__body-header_padding: 64px 64px 0 64px;
+    --engrid__body-footer_padding: 0 64px 64px 64px;
+    --engrid__body_padding: 0 64px;
+    --engrid__body_border-radius: 24px;
+
+    --button_font-size: 16px;
+    --button_border-radius: 1000px;
+    --button_border-width: 2px;
+
+    --recurring-frequency__button_count: 3;
+    --recurring-frequency__button_border-width: 2px;
+    --recurring-frequency__button_background-color: var(--color_tertiary-light);
+    --recurring-frequency__button_color: var(--color_black);
+    --recurring-frequency__button_border-color: transparent;
+    --recurring-frequency__button_border-color_hover: transparent;
+    --recurring-frequency__button_border-color_checked: var(--color_tertiary);
+    --recurring-frequency__button_background-color_checked: var(--color_white);
+    --recurring-frequency__button_color_checked: var(--color_tertiary);
+
+    --donation-amount__button_count: 3;
+    --donation-amount__button_font-size: 16px;
+    --donation-amount__button_line-height: 120%;
+    --donation-amount__button_background-color: var(--color_tertiary-light);
+    --donation-amount__button_color: var(--color_black);
+    --donation-amount__button_border-color: transparent;
+    --donation-amount__button_border-color_hover: transparent;
+    --donation-amount__button_border-color_checked: var(--color_tertiary);
+    --donation-amount__button_background-color_checked: var(--color_white);
+    --donation-amount__button_color_checked: var(--color_tertiary);
+    --donation-amount__button_padding: 16px 0;
+
+    --submit__button_font-size: 18px;
+    --submit__button_font-weight: 700;
+    --submit__button_padding-top: 24px;
+    --submit__button_padding-bottom: 24px;
+
+    .body-footerOutside,
+    .body-headerOutside {
+      display: block !important;
+    }
+
+    .en__field--recurrfreq .en__field__element {
+      --fields_spacing-inline: 0;
+      --fields_spacing-block: 0;
+      --label_letter-spacing: 0%;
+      background-color: var(--color_tertiary-light);
+      border-radius: 1000px;
+    }
+
+    .en__field__element--checkbox .en__field__item {
+      --label_letter-spacing: 0%;
+    }
+
+    .en__field__input--other {
+      --input_padding: 16px 16px;
+    }
+
+    .prominent {
+      --fields_spacing-block: 0;
+      padding: 12px;
+      background-color: var(--color_tertiary-light);
+      font-weight: bold;
+      border-radius: 1000px;
+    }
+
+    .sms-disclaimer p {
+      font-size: 14px;
+      line-height: 160%;
+      margin-top: -8px;
+    }
+
+    .en__field--giveBySelect {
+      --button_background-color: var(--color_white);
+      --button_border-color: var(--color_orange);
+      --button_background-color_checked: var(--color_orange);
+      --button_background-color_hover: var(--color_tertiary-light);
+      --button_color: var(--color_black);
+      --button_color_hover: var(--color_black);
+      --button_color_checked: var(--color_white);
+      --button_font-weight: 500;
+      --button_font-size: 19px;
+      --button_line-height: 32px;
+
+      label {
+        height: 60px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #000;
+        gap: var(--spacing-4, 16px);
+        transition: background-color 0.35s ease;
+      }
+
+      label img {
+        width: auto;
+        margin: unset;
+        max-height: 28px;
+      }
+
+      label .google-pay,
+      label .apple-pay,
+      label .venmo,
+      label .bank,
+      label .daf {
+        filter: unset;
+      }
+
+      input[type="radio"]:checked + label .google-pay,
+      input[type="radio"]:checked + label .apple-pay,
+      input[type="radio"]:checked + label .venmo,
+      input[type="radio"]:checked + label .bank,
+      input[type="radio"]:checked + label .daf {
+        filter: invert(100%);
+      }
+    }
+
+    @media screen and (min-width: 608px) {
+      &[data-engrid-layout="centerright1col"] {
+        #engrid > .en__component--advrow,
+        form > .en__component--advrow {
+          grid-template-columns:
+            [pc-start lpc-start] minmax(0, 1fr)
+            [lpc-end cc-start lcc-start] minmax(0, 732px)
+            [lcc-end bc-start lbc-start] minmax(304px, 304px)
+            [lbc-end rbc-start] minmax(304px, 304px)
+            [rbc-end bc-end rcc-start] minmax(0px, 0px)
+            [rcc-end cc-end rpc-start] minmax(0px, 80px)
+            [rpc-end pc-end];
+        }
+      }
+    }
+
+    .form-heading {
+      text-align: center;
+    }
+    hr {
+      color: #e9d8a1;
+    }
+    .body-title h1 {
+      text-align: center;
+    }
+    .body-top p {
+      text-align: center;
+    }
+  }
+
   &[data-engrid-subtheme="replica"] {
     --engrid__page_background-color: #f5f5f5;
     --engrid__body-title_background-color: var(--color_navy);
@@ -169,6 +343,43 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer]
       .banner-image img {
         width: auto;
         max-height: 150px;
+      }
+    }
+
+    .button-orange,
+    .en__submit button {
+      text-transform: uppercase;
+      background-image: repeating-linear-gradient(
+        135deg,
+        #ffffff33 0px,
+        #ffffff33 1px,
+        transparent 1px,
+        transparent 6px
+      );
+      background-blend-mode: normal; /* Optional: controls how the line interacts with the base */
+    }
+
+    .radio-to-buttons_donationAmt {
+      --fields_spacing-inline: 4px;
+      .en__field--donationAmt
+        div:not(.en__field__item--other)
+        .en__field__label--item::after {
+        margin-left: 0;
+      }
+      .en__field--donationAmt.en__field--radio > .en__field__element {
+        justify-content: start;
+        .en__field__item {
+          flex-basis: unset;
+        }
+        .en__field__item--other {
+          flex: 1 1 100px;
+          width: auto;
+          min-width: 100px;
+          max-width: 200px;
+          input {
+            border-width: 2px;
+          }
+        }
       }
     }
 
@@ -707,6 +918,97 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer]
       }
     }
   }
+  #footer {
+    --p_font-size: 14px;
+    --a_color: var(--color_white);
+    --a_color_hover: var(--color_white);
+    color: white;
+    background-color: #002e4d;
+    font-size: 14px;
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-areas: "primary" "partnerships" "links";
+    .footer-primary-container {
+      grid-area: primary;
+      margin-left: auto;
+      margin-right: auto;
+      width: 100%;
+      border-bottom: 1px solid var(--color_tertiary);
+    }
+    .footer-primary {
+      padding: 80px;
+      gap: 40px;
+      margin-left: auto;
+      margin-right: auto;
+      width: 100vw;
+      max-width: 1440px;
+      display: grid;
+      grid-template-columns: 1fr;
+      grid-template-areas: "copy" "socials" "certs";
+
+      .footer-primary-certs {
+        grid-area: certs;
+        text-align: center;
+      }
+      .footer-primary-copy {
+        grid-area: copy;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        font-size: 20px;
+        line-height: 160%;
+      }
+      .footer-primary-socials {
+        grid-area: socials;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        a {
+          display: inline-block;
+          text-align: center;
+          width: 48px;
+          height: 48px;
+          border: 1px solid var(--color_tertiary);
+          border-radius: 99px;
+          svg {
+            margin-top: 15px;
+          }
+        }
+      }
+    }
+    .footer-links {
+      grid-area: links;
+      padding: 45px 56px;
+      width: 100%;
+      border-top: 1px solid var(--color_tertiary);
+      a {
+        margin-right: 24px;
+      }
+    }
+    .footer-partnerships {
+      grid-area: partnerships;
+      padding: 32px 56px;
+      max-width: 870px;
+      width: 100%;
+      margin-right: auto;
+      .footer-partnerships-list {
+        margin-top: 12px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 40px;
+        img {
+          max-height: 30px;
+          width: auto;
+          margin: 0;
+        }
+      }
+    }
+  }
 
   b,
   em,
@@ -719,43 +1021,6 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer]
     justify-content: center;
     align-items: center;
     gap: 10px;
-  }
-
-  .button-orange,
-  .en__submit button {
-    text-transform: uppercase;
-    background-image: repeating-linear-gradient(
-      135deg,
-      #ffffff33 0px,
-      #ffffff33 1px,
-      transparent 1px,
-      transparent 6px
-    );
-    background-blend-mode: normal; /* Optional: controls how the line interacts with the base */
-  }
-
-  .radio-to-buttons_donationAmt {
-    --fields_spacing-inline: 4px;
-    .en__field--donationAmt
-      div:not(.en__field__item--other)
-      .en__field__label--item::after {
-      margin-left: 0;
-    }
-    .en__field--donationAmt.en__field--radio > .en__field__element {
-      justify-content: start;
-      .en__field__item {
-        flex-basis: unset;
-      }
-      .en__field__item--other {
-        flex: 1 1 100px;
-        width: auto;
-        min-width: 100px;
-        max-width: 200px;
-        input {
-          border-width: 2px;
-        }
-      }
-    }
   }
 
   .en__field--giveBySelect {
@@ -941,30 +1206,121 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer]
   }
   // end ECARD
 
-  @mixin until-mobile-l {
+  @mixin until-small {
+    // STYLES
+  }
+
+  @mixin from-small {
+    // STYLES
+  }
+
+  @mixin until-medium {
     &:not(#en__pagebuilder):not([data-engrid-debug]) .showif-desktop {
       display: none;
     }
   }
 
-  @mixin from-mobile-l {
+  @mixin from-medium {
     &:not(#en__pagebuilder):not([data-engrid-debug]) .showif-mobile {
       display: none;
     }
+    #footer {
+      grid-template-columns: auto auto;
+      grid-template-areas: "primary primary" "links partnerships";
+      .footer-primary {
+        grid-template-columns: auto 1fr;
+        grid-template-areas: "copy copy" "certs socials";
+        .footer-primary-socials {
+          justify-content: flex-end;
+        }
+        .footer-primary-certs {
+          text-align: unset;
+        }
+      }
+      .footer-links {
+        margin-left: auto;
+        max-width: 626px;
+        border-top: unset;
+        border-right: 1px solid var(--color_tertiary);
+      }
+    }
+  }
+
+  @mixin until-large {
+    // STYLES
+  }
+
+  @mixin from-large {
+    // STYLES
+  }
+
+  @mixin until-extra-large {
+    // STYLES
+  }
+
+  @mixin from-extra-large {
+    // STYLES
+    #footer {
+      .footer-primary {
+        grid-template-columns: 340px 1fr 340px;
+        grid-template-areas: "certs copy socials";
+        gap: 0px;
+      }
+    }
+  }
+
+  @mixin until-extra-extra-large {
+    // STYLES
+  }
+
+  @mixin from-extra-extra-large {
+    // STYLES
   }
 
   @mixin simplified-header {
     // STLES
   }
 
-  // Example Breakpoints Stylings (See engrid-scripts > _engrid-breakpoints.scss for more breakpoints)
+  // Example Breakpoints Stylings (Bootstrap breakpoints)
   &[data-engrid-layout] {
+    @media (max-width: 575px) {
+      @include until-small;
+    }
+
+    @media (min-width: 576px) {
+      @include from-small;
+    }
+
     @media (max-width: 767px) {
-      @include until-mobile-l;
+      @include until-medium;
     }
 
     @media (min-width: 768px) {
-      @include from-mobile-l;
+      @include from-medium;
+    }
+
+    @media (max-width: 991px) {
+      @include until-large;
+    }
+
+    @media (min-width: 992px) {
+      @include from-large;
+    }
+
+    @media (max-width: 1199px) {
+      @include until-extra-large;
+    }
+
+    @media (min-width: 1200px) {
+      @include from-extra-large;
+    }
+
+    @media (max-width: 1399px) {
+      @include until-extra-extra-large;
+    }
+
+    @media (min-width: 1400px) {
+      @include from-extra-extra-large;
     }
   }
 
