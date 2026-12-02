@@ -122,6 +122,35 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer]
   display: none;
 }
 
+[data-highlight-required-fields] {
+  .en__mandatory,
+  .i-required .en__field,
+  .i1-required .en__field:nth-of-type(1),
+  .i2-required .en__field:nth-of-type(2),
+  .i3-required .en__field:nth-of-type(3),
+  .i4-required .en__field:nth-of-type(4),
+  .i5-required .en__field:nth-of-type(5),
+  .i6-required .en__field:nth-of-type(6),
+  .i7-required .en__field:nth-of-type(7),
+  .i8-required .en__field:nth-of-type(8),
+  .i9-required .en__field:nth-of-type(9),
+  .i10-required .en__field:nth-of-type(10),
+  .i11-required .en__field:nth-of-type(11) {
+    &:not(.en__field--give-by-select):not(.give-by-select):not(.give-by-select-wrapper
+        *)
+      > label {
+      justify-content: flex-start;
+
+      &:after {
+        content: "*";
+        color: var(--error__color);
+        margin-left: 0.25ch;
+        margin-right: auto;
+      }
+    }
+  }
+}
+
 [data-engrid-theme="aspca"] {
   &[data-engrid-subtheme="p2"] {
     --root_font-size: 16px;
@@ -380,6 +409,13 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer]
             border-width: 2px;
           }
         }
+      }
+    }
+
+    .en__component--formblock .en__field.en__field--checkbox {
+      margin-bottom: 0;
+      .en__field__element.en__field__element--checkbox {
+        margin-bottom: 0;
       }
     }
 
@@ -648,6 +684,7 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer]
     }
 
     .blue-box {
+      margin-top: 0;
       background-color: var(--color_navy);
       color: var(--color_white);
       padding: 20px;

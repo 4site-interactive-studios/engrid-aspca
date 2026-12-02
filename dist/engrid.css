@@ -19,7 +19,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Wednesday, December 2, 2026 @ 13:01:48 ET
+ *  Date: Wednesday, December 2, 2026 @ 15:25:17 ET
  *  By: nick
  *  ENGrid styles: v0.28.14
  *  ENGrid scripts: v0.28.14
@@ -8236,6 +8236,16 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer] .en__component--advrow .b
   display:none;
 }
 
+[data-highlight-required-fields] .en__mandatory:not(.en__field--give-by-select):not(.give-by-select):not(.give-by-select-wrapper *)>label,[data-highlight-required-fields] .i-required .en__field:not(.en__field--give-by-select):not(.give-by-select):not(.give-by-select-wrapper *)>label,[data-highlight-required-fields] .i1-required .en__field:first-of-type:not(.en__field--give-by-select):not(.give-by-select):not(.give-by-select-wrapper *)>label,[data-highlight-required-fields] .i10-required .en__field:nth-of-type(10):not(.en__field--give-by-select):not(.give-by-select):not(.give-by-select-wrapper *)>label,[data-highlight-required-fields] .i11-required .en__field:nth-of-type(11):not(.en__field--give-by-select):not(.give-by-select):not(.give-by-select-wrapper *)>label,[data-highlight-required-fields] .i2-required .en__field:nth-of-type(2):not(.en__field--give-by-select):not(.give-by-select):not(.give-by-select-wrapper *)>label,[data-highlight-required-fields] .i3-required .en__field:nth-of-type(3):not(.en__field--give-by-select):not(.give-by-select):not(.give-by-select-wrapper *)>label,[data-highlight-required-fields] .i4-required .en__field:nth-of-type(4):not(.en__field--give-by-select):not(.give-by-select):not(.give-by-select-wrapper *)>label,[data-highlight-required-fields] .i5-required .en__field:nth-of-type(5):not(.en__field--give-by-select):not(.give-by-select):not(.give-by-select-wrapper *)>label,[data-highlight-required-fields] .i6-required .en__field:nth-of-type(6):not(.en__field--give-by-select):not(.give-by-select):not(.give-by-select-wrapper *)>label,[data-highlight-required-fields] .i7-required .en__field:nth-of-type(7):not(.en__field--give-by-select):not(.give-by-select):not(.give-by-select-wrapper *)>label,[data-highlight-required-fields] .i8-required .en__field:nth-of-type(8):not(.en__field--give-by-select):not(.give-by-select):not(.give-by-select-wrapper *)>label,[data-highlight-required-fields] .i9-required .en__field:nth-of-type(9):not(.en__field--give-by-select):not(.give-by-select):not(.give-by-select-wrapper *)>label{
+  justify-content:flex-start;
+}
+[data-highlight-required-fields] .en__mandatory:not(.en__field--give-by-select):not(.give-by-select):not(.give-by-select-wrapper *)>label:after,[data-highlight-required-fields] .i-required .en__field:not(.en__field--give-by-select):not(.give-by-select):not(.give-by-select-wrapper *)>label:after,[data-highlight-required-fields] .i1-required .en__field:first-of-type:not(.en__field--give-by-select):not(.give-by-select):not(.give-by-select-wrapper *)>label:after,[data-highlight-required-fields] .i10-required .en__field:nth-of-type(10):not(.en__field--give-by-select):not(.give-by-select):not(.give-by-select-wrapper *)>label:after,[data-highlight-required-fields] .i11-required .en__field:nth-of-type(11):not(.en__field--give-by-select):not(.give-by-select):not(.give-by-select-wrapper *)>label:after,[data-highlight-required-fields] .i2-required .en__field:nth-of-type(2):not(.en__field--give-by-select):not(.give-by-select):not(.give-by-select-wrapper *)>label:after,[data-highlight-required-fields] .i3-required .en__field:nth-of-type(3):not(.en__field--give-by-select):not(.give-by-select):not(.give-by-select-wrapper *)>label:after,[data-highlight-required-fields] .i4-required .en__field:nth-of-type(4):not(.en__field--give-by-select):not(.give-by-select):not(.give-by-select-wrapper *)>label:after,[data-highlight-required-fields] .i5-required .en__field:nth-of-type(5):not(.en__field--give-by-select):not(.give-by-select):not(.give-by-select-wrapper *)>label:after,[data-highlight-required-fields] .i6-required .en__field:nth-of-type(6):not(.en__field--give-by-select):not(.give-by-select):not(.give-by-select-wrapper *)>label:after,[data-highlight-required-fields] .i7-required .en__field:nth-of-type(7):not(.en__field--give-by-select):not(.give-by-select):not(.give-by-select-wrapper *)>label:after,[data-highlight-required-fields] .i8-required .en__field:nth-of-type(8):not(.en__field--give-by-select):not(.give-by-select):not(.give-by-select-wrapper *)>label:after,[data-highlight-required-fields] .i9-required .en__field:nth-of-type(9):not(.en__field--give-by-select):not(.give-by-select):not(.give-by-select-wrapper *)>label:after{
+  color:var(--error__color);
+  content:"*";
+  margin-left:.25ch;
+  margin-right:auto;
+}
+
 [data-engrid-theme=aspca][data-engrid-subtheme=p2]{
   --root_font-size:16px;
   --p_font-size:16px;
@@ -8430,6 +8440,9 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer] .en__component--advrow .b
 }
 [data-engrid-theme=aspca][data-engrid-subtheme=replica] .radio-to-buttons_donationAmt .en__field--donationAmt.en__field--radio>.en__field__element .en__field__item--other input{
   border-width:2px;
+}
+[data-engrid-theme=aspca][data-engrid-subtheme=replica] .en__component--formblock .en__field.en__field--checkbox,[data-engrid-theme=aspca][data-engrid-subtheme=replica] .en__component--formblock .en__field.en__field--checkbox .en__field__element.en__field__element--checkbox{
+  margin-bottom:0;
 }
 @media screen and (min-width:768px) and (max-width:1120px){
   [data-engrid-theme=aspca][data-engrid-subtheme=replica][data-engrid-layout*="2col"]{
@@ -8710,6 +8723,7 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer] .en__component--advrow .b
   color:var(--color_white);
   font-family:var(--bold_font-family);
   font-weight:700;
+  margin-top:0;
   padding:20px;
 }
 [data-engrid-theme=aspca][data-engrid-subtheme=replica] .blue-box.caret-bottom{
