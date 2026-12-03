@@ -19,7 +19,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Wednesday, December 2, 2026 @ 15:25:17 ET
+ *  Date: Wednesday, December 2, 2026 @ 23:44:57 ET
  *  By: nick
  *  ENGrid styles: v0.28.14
  *  ENGrid scripts: v0.28.14
@@ -8769,6 +8769,16 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer] .en__component--advrow .b
   border-bottom-left-radius:0;
   border-bottom-right-radius:0;
   margin-bottom:0;
+}
+[data-engrid-theme=aspca][data-engrid-subtheme=replica] .tan-box{
+  --p_font-size:14px;
+  background-color:var(--color_cream);
+  border-radius:10px;
+  color:var(--color_navy);
+  font-size:14px;
+  font-weight:600;
+  padding:12px;
+  text-align:center;
 }
 [data-engrid-theme=aspca][data-engrid-subtheme=replica] .en__pg__body{
   --h2_font-size:20px;

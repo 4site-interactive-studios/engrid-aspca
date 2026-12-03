@@ -740,6 +740,17 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer]
       border-bottom-right-radius: 0;
     }
 
+    .tan-box {
+      background-color: var(--color_cream);
+      color: var(--color_navy);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 14px;
+      --p_font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+    }
+
     // start Premiums
     .en__pg__body {
       --h2_font-size: 20px;
