@@ -213,10 +213,24 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer]
     --submit__button_font-weight: 700;
     --submit__button_padding-top: 24px;
     --submit__button_padding-bottom: 24px;
+    --submit__button_border-color: var(--color_orange);
+    --submit__button_border-color_hover: var(--color_orange);
 
     .body-footerOutside,
     .body-headerOutside {
       display: block !important;
+    }
+
+    .content-preFooter {
+      grid-column: pc;
+      background-color: var(--color_cream);
+      padding: 80px 10px;
+      display: flex;
+      justify-content: center;
+      > * {
+        width: 100%;
+        max-width: 960px;
+      }
     }
 
     .en__field--recurrfreq .en__field__element {
@@ -247,6 +261,24 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer]
       font-size: 14px;
       line-height: 160%;
       margin-top: -8px;
+    }
+
+    .impact_statement {
+      text-align: center;
+      strong {
+        color: var(--color_orange);
+      }
+    }
+
+    .secure_note {
+      text-align: center;
+      p {
+        margin: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+      }
     }
 
     .en__field--giveBySelect {

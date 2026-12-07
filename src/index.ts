@@ -5,6 +5,8 @@ import "./sass/main.scss";
 import { customScript, updateBodyTitleHeight } from "./scripts/main";
 import { LegacySocialShare } from "./scripts/legacy_social_share";
 import { InformMethod } from "./scripts/inform_method";
+import { ImpactStatements } from "./scripts/impact_statements";
+import { Accordions } from "./scripts/accordions";
 
 const options: Options = {
   applePay: false,
@@ -44,6 +46,8 @@ const options: Options = {
     updateBodyTitleHeight();
     new LegacySocialShare();
     new InformMethod(App);
+    new ImpactStatements();
+    new Accordions();
   },
   onResize: () => {
     updateBodyTitleHeight();

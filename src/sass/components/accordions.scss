@@ -1,0 +1,136 @@
+.accordion-section {
+  --accordion-indicator-size: clamp(24px, 5vw, 40px);
+  --accordion-title-gap: 32px;
+  --accordion-transition-duration: 300ms;
+  --h2_font-size: 40px;
+  --h2_line-height: 120%;
+  --h2_color: var(--color_orange);
+  --h3_font-size: 22px;
+  --h3_line-height: 140%;
+  --h3_font-weight: 700;
+
+  h2 {
+    margin-bottom: 32px;
+    margin-top: 0px;
+  }
+  .accordion-box {
+    border-top: 2px solid var(--color_orange);
+    padding: 28px 0;
+    h3 {
+      margin: 0;
+    }
+  }
+
+  .accordion-trigger {
+    align-items: center;
+    appearance: none;
+    background: none;
+    border: 0;
+    color: var(--color_black);
+    cursor: pointer;
+    display: flex;
+    font: inherit;
+    gap: var(--accordion-title-gap);
+    padding: 0;
+    text-align: left;
+    width: 100%;
+    margin-bottom: 0;
+
+    &:focus-visible {
+      outline: 3px solid var(--color_orange);
+      outline-offset: 8px;
+    }
+
+    &:hover {
+      .accordion-indicator {
+        background-color: #c94e00;
+      }
+
+      .accordion-title {
+        color: var(--color_orange);
+        transform: translateX(12px);
+      }
+    }
+  }
+
+  .accordion-indicator {
+    background-color: var(--color_orange);
+    border-radius: 50%;
+    flex: 0 0 var(--accordion-indicator-size);
+    height: var(--accordion-indicator-size);
+    position: relative;
+    transition: background-color var(--accordion-transition-duration) ease;
+
+    &::before,
+    &::after {
+      background-color: var(--color_white);
+      content: "";
+      height: 2px;
+      left: 50%;
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      transition: transform var(--accordion-transition-duration) ease;
+      width: 8px;
+    }
+
+    &::after {
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+  }
+
+  .accordion-title {
+    display: inline-block;
+    transition: color var(--accordion-transition-duration) ease,
+      transform var(--accordion-transition-duration) ease;
+  }
+
+  .accordion-box--expanded .accordion-indicator::after {
+    transform: translate(-50%, -50%) rotate(90deg) scaleX(0);
+  }
+
+  .accordion-content-inner {
+    min-height: 0;
+    overflow: hidden;
+    padding-left: calc(
+      var(--accordion-indicator-size) + var(--accordion-title-gap)
+    );
+
+    p {
+      font-size: 16px;
+      line-height: 160%;
+      margin: 8px 0 0;
+    }
+
+    p + p {
+      margin-top: 1em;
+    }
+  }
+
+  .accordion-box--ready .accordion-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--accordion-transition-duration) ease,
+      visibility 0s linear var(--accordion-transition-duration);
+    visibility: hidden;
+  }
+
+  .accordion-box--expanded .accordion-content {
+    grid-template-rows: 1fr;
+    transition: grid-template-rows var(--accordion-transition-duration) ease,
+      visibility 0s;
+    visibility: visible;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .accordion-indicator,
+    .accordion-indicator::before,
+    .accordion-indicator::after,
+    .accordion-title,
+    .accordion-box--ready .accordion-content,
+    .accordion-box--expanded .accordion-content {
+      transition-delay: 0s;
+      transition-duration: 0.01ms;
+    }
+  }
+}
