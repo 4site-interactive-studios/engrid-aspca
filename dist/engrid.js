@@ -17,7 +17,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Monday, December 7, 2026 @ 16:17:47 ET
+ *  Date: Monday, December 7, 2026 @ 18:43:29 ET
  *  By: nick
  *  ENGrid styles: v0.28.14
  *  ENGrid scripts: v0.28.14
@@ -28448,13 +28448,16 @@ class InformMethod {
   constructor(app) {
     _defineProperty(this, "app", void 0);
     _defineProperty(this, "radios", void 0);
+    _defineProperty(this, "inmem", void 0);
     this.app = app;
     this.radios = document.querySelectorAll('input[name="transaction.trbopts"]');
+    this.inmem = document.querySelector('input[name="transaction.inmem"]');
     console.log("InformMethod initialized with radios:", this.radios);
     if (!this.radios.length) return;
     this.radios.forEach(radio => {
       radio.addEventListener("change", () => this.sync());
     });
+    this.inmem?.addEventListener("change", () => this.sync());
     this.sync();
   }
   sync() {
@@ -28464,7 +28467,8 @@ class InformMethod {
       return;
     }
     const method = selected.value;
-    this.app.setBodyData("inmem-method", method === "none" ? "" : method);
+    const shouldBlankMethod = method === "none" || this.inmem?.checked === false;
+    this.app.setBodyData("inmem-method", shouldBlankMethod ? "" : method);
     const checkbox = document.querySelector("#en__field_embedded-ecard");
     const shouldBeChecked = method === "ecard";
     if (!checkbox || checkbox.checked === shouldBeChecked) return;
