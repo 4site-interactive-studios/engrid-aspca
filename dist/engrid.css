@@ -19,7 +19,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Tuesday, December 8, 2026 @ 16:03:22 ET
+ *  Date: Tuesday, December 8, 2026 @ 16:07:37 ET
  *  By: nick
  *  ENGrid styles: v0.28.14
  *  ENGrid scripts: v0.28.14
@@ -8238,6 +8238,11 @@ body[data-engrid-debug]:before{
   --give-annual-donation-amount-appended-label:"";
   --give-by-select__button_background-color_checked:var(--color_orange);
   --radio-to-buttons__button_count:2;
+}
+
+[data-engrid-theme=aspca] .en__field__input--checkbox:focus-visible+.en__field__label{
+  outline:2px solid var(--color_orange);
+  outline-offset:4px;
 }
 body:not(#en__pagebuilder)[data-engrid-no-body-footer] .en__component--advrow .body-footer{
   display:none;

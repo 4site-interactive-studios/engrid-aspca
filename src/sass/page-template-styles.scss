@@ -209,6 +209,11 @@ p .signature-full {
   flex-basis: 100%;
 }
 
+.en__field__input--checkbox:focus-visible + .en__field__label {
+  outline: 2px solid var(--color_orange);
+  outline-offset: 4px;
+}
+
 [data-engrid-theme="aspca"] {
   &[data-engrid-subtheme="p2"] {
     --root_font-size: 16px;
