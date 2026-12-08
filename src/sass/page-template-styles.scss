@@ -202,6 +202,13 @@ p .signature-full {
   text-align: center;
 }
 
+.give-by-select.first-row-span
+  .en__field
+  .en__field__element
+  .en__field__item.en__field--giveBySelect:first-child {
+  flex-basis: 100%;
+}
+
 [data-engrid-theme="aspca"] {
   &[data-engrid-subtheme="p2"] {
     --root_font-size: 16px;
@@ -214,6 +221,11 @@ p .signature-full {
     --h2_font-size: 22px;
     --h2_line-height: 140%;
     --h2_color: var(--color_black);
+
+    --h1_font-family: "Avant Garde", var(--default_font-family);
+    --button_font-family: "Avant Garde", var(--default_font-family);
+    --button_font-family: "Avant Garde", var(--default_font-family);
+    --label_font-family: "Avant Garde", var(--default_font-family);
 
     --input_border-radius: 1000px;
     --input_padding: 20px 28px;
@@ -237,6 +249,7 @@ p .signature-full {
     --button_font-size: 16px;
     --button_border-radius: 1000px;
     --button_border-width: 2px;
+    --button_line-height: 120%;
 
     --recurring-frequency__button_count: 3;
     --recurring-frequency__button_border-width: 2px;
@@ -278,6 +291,9 @@ p .signature-full {
       --h2_color: var(--color_orange);
       h2 {
         text-align: center;
+      }
+      .accordion-section h2 {
+        text-align: left;
       }
       grid-column: pc;
       background-color: var(--color_cream);
@@ -338,6 +354,10 @@ p .signature-full {
       }
     }
 
+    .radio-to-buttons_donationAmt {
+      --label_letter-spacing: 0%;
+    }
+
     .en__field--giveBySelect {
       --button_background-color: var(--color_white);
       --button_border-color: var(--color_orange);
@@ -346,12 +366,13 @@ p .signature-full {
       --button_color: var(--color_black);
       --button_color_hover: var(--color_black);
       --button_color_checked: var(--color_white);
-      --button_font-weight: 500;
-      --button_font-size: 19px;
-      --button_line-height: 32px;
+      --button_font-weight: 700;
+      --button_font-size: 16px;
+      --button_line-height: 120%;
+      --label_letter-spacing: 0%;
 
       label {
-        height: 60px;
+        height: 44px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -363,7 +384,7 @@ p .signature-full {
       label img {
         width: auto;
         margin: unset;
-        max-height: 28px;
+        max-height: 24px;
       }
 
       label .google-pay,
@@ -585,13 +606,6 @@ p .signature-full {
             flex-basis: calc(100% / var(--donation-amount__button_count));
           }
         }
-      }
-    }
-
-    @media screen and (min-width: 550px) {
-      .give-by-select-wrapper.first-row-span
-        .en__field__item.en__field--giveBySelect:first-child {
-        flex-basis: 100%;
       }
     }
 
