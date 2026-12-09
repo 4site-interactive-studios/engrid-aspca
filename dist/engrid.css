@@ -19,7 +19,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Wednesday, December 9, 2026 @ 12:19:10 ET
+ *  Date: Wednesday, December 9, 2026 @ 12:31:23 ET
  *  By: nick
  *  ENGrid styles: v0.28.14
  *  ENGrid scripts: v0.28.14
@@ -8472,6 +8472,11 @@ p .signature-full{
 }
 [data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__field--giveBySelect input[type=radio]:checked+label .apple-pay,[data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__field--giveBySelect input[type=radio]:checked+label .bank,[data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__field--giveBySelect input[type=radio]:checked+label .daf,[data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__field--giveBySelect input[type=radio]:checked+label .google-pay,[data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__field--giveBySelect input[type=radio]:checked+label .venmo{
   filter:invert(100%);
+}
+@media screen and (max-width:599px){
+  [data-engrid-theme=aspca][data-engrid-subtheme=p2] .give-by-select .en__field__item.en__field--giveBySelect{
+    flex-basis:100%;
+  }
 }
 @media screen and (min-width:576px){
   [data-engrid-theme=aspca][data-engrid-subtheme=p2][data-engrid-layout=centerright1col] #engrid>.en__component--advrow,[data-engrid-theme=aspca][data-engrid-subtheme=p2][data-engrid-layout=centerright1col] form>.en__component--advrow{

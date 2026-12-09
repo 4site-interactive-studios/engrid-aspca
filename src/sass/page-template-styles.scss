@@ -408,6 +408,12 @@ p .signature-full {
       }
     }
 
+    @media screen and (max-width: 599px) {
+      .give-by-select .en__field__item.en__field--giveBySelect {
+        flex-basis: 100%;
+      }
+    }
+
     @media screen and (min-width: 576px) {
       &[data-engrid-layout="centerright1col"] {
         #engrid > .en__component--advrow,
