@@ -7,6 +7,7 @@ import { LegacySocialShare } from "./scripts/legacy_social_share";
 import { InformMethod } from "./scripts/inform_method";
 import { ImpactStatements } from "./scripts/impact_statements";
 import { Accordions } from "./scripts/accordions";
+import Accessibility from "./scripts/accessibility";
 
 const options: Options = {
   applePay: false,
@@ -48,6 +49,7 @@ const options: Options = {
     new InformMethod(App);
     new ImpactStatements();
     new Accordions();
+    new Accessibility();
   },
   onResize: () => {
     updateBodyTitleHeight();

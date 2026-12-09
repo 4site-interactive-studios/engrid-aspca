@@ -19,7 +19,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Tuesday, December 8, 2026 @ 16:07:37 ET
+ *  Date: Wednesday, December 9, 2026 @ 11:36:22 ET
  *  By: nick
  *  ENGrid styles: v0.28.14
  *  ENGrid scripts: v0.28.14
@@ -8182,6 +8182,7 @@ body[data-engrid-debug]:before{
   --color_cream:#fff9e5;
   --error__color:#ed541d;
   --error__color_faded:#fef5f1;
+  --color_focus:#f75f00;
   --default_font-family:"Inter", var(--native-fonts__sans-serif);
   --bold_font-family:"Inter", var(--default_font-family);
   --default_color:var(--color_black);
@@ -8227,7 +8228,6 @@ body[data-engrid-debug]:before{
   --donation-amount__button_font-size:18px;
   --donation-amount__button_font-weight:800;
   --donation-amount__button_line-height:27px;
-  --donation-amount__button_padding:18px 22px;
   --button_background-color:var(--color_gray);
   --button_background-color_hover:var(--color_gray);
   --donation-amount__button_background-color_checked:var(--color_orange);
@@ -8238,11 +8238,6 @@ body[data-engrid-debug]:before{
   --give-annual-donation-amount-appended-label:"";
   --give-by-select__button_background-color_checked:var(--color_orange);
   --radio-to-buttons__button_count:2;
-}
-
-[data-engrid-theme=aspca] .en__field__input--checkbox:focus-visible+.en__field__label{
-  outline:2px solid var(--color_orange);
-  outline-offset:4px;
 }
 body:not(#en__pagebuilder)[data-engrid-no-body-footer] .en__component--advrow .body-footer{
   display:none;
@@ -8345,6 +8340,7 @@ p .signature-full{
   --button_border-radius:1000px;
   --button_border-width:2px;
   --button_line-height:120%;
+  --button_padding:12px 0 9px 0;
   --recurring-frequency__button_count:3;
   --recurring-frequency__button_border-width:2px;
   --recurring-frequency__button_background-color:var(--color_tertiary-light);
@@ -8364,7 +8360,6 @@ p .signature-full{
   --donation-amount__button_border-color_checked:var(--color_tertiary);
   --donation-amount__button_background-color_checked:var(--color_white);
   --donation-amount__button_color_checked:var(--color_tertiary);
-  --donation-amount__button_padding:16px 0;
   --submit__button_font-size:18px;
   --submit__button_font-weight:700;
   --submit__button_padding-top:24px;
@@ -8408,7 +8403,7 @@ p .signature-full{
   --label_letter-spacing:0%;
 }
 [data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__field__input--other{
-  --input_padding:16px 16px;
+  --input_padding:9px 16px 7px 16px;
 }
 [data-engrid-theme=aspca][data-engrid-subtheme=p2] .prominent{
   --fields_spacing-block:0;
@@ -8439,7 +8434,9 @@ p .signature-full{
   margin:0;
 }
 [data-engrid-theme=aspca][data-engrid-subtheme=p2] .radio-to-buttons_donationAmt{
+  --fields_spacing-inline:4px;
   --label_letter-spacing:0%;
+  --button_background-color_hover:var(--color_blue);
 }
 [data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__field--giveBySelect{
   --button_background-color:var(--color_white);
@@ -8452,6 +8449,7 @@ p .signature-full{
   --button_font-weight:700;
   --button_font-size:16px;
   --button_line-height:120%;
+  --button_padding:1ch 1.2ch;
   --label_letter-spacing:0%;
 }
 [data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__field--giveBySelect label{
@@ -8466,6 +8464,7 @@ p .signature-full{
 [data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__field--giveBySelect label img{
   margin:unset;
   max-height:24px;
+  max-width:200px;
   width:auto;
 }
 [data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__field--giveBySelect label .apple-pay,[data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__field--giveBySelect label .bank,[data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__field--giveBySelect label .daf,[data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__field--giveBySelect label .google-pay,[data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__field--giveBySelect label .venmo{
@@ -9298,6 +9297,67 @@ p .signature-full{
     grid-template-columns:340px 1fr 340px;
   }
 }
+.sr-only{
+  clip:rect(0, 0, 0, 0) !important;
+  border:0 !important;
+  height:1px !important;
+  margin:-1px !important;
+  overflow:hidden !important;
+  padding:0 !important;
+  position:absolute !important;
+  white-space:nowrap !important;
+  width:1px !important;
+}
+
+.en__field--donationAmt .en__field__element--radio .en__field__item input:focus+label,.en__field--recurrfreq .en__field__element--radio .en__field__item input:focus+label{
+  outline:3px solid var(--color_focus);
+  outline-offset:3px;
+  position:relative;
+  z-index:2;
+}
+
+.give-by-select-wrapper .en__field--radio .en__field__element--radio .en__field__item input:focus+label{
+  outline:3px solid var(--color_navy);
+  outline-offset:3px;
+  position:relative;
+  z-index:2;
+}
+
+.en__field--donationAmt .en__field__element--radio .en__field__item input:not(:focus)+label,.en__field--recurrfreq .en__field__element--radio .en__field__item input:not(:focus)+label,.give-by-select-wrapper .en__field--radio .en__field__element--radio .en__field__item input:not(:focus)+label{
+  position:relative;
+  z-index:1;
+}
+
+.en__component--premiumgiftblock .en__pgList .en__pg--selected .en__pg__body .en__pg__select:has(input:focus),.footer-primary-socials a:focus{
+  border-radius:30px;
+  outline:3px solid var(--color_focus);
+  outline-offset:3px;
+}
+
+.en__field__input--checkbox:focus-visible+.en__field__label{
+  outline:2px solid var(--color_focus);
+  outline-offset:4px;
+}
+
+.other-amount-tab-button:not(:focus){
+  clip:rect(0, 0, 0, 0) !important;
+  border:0 !important;
+  height:1px !important;
+  margin:-1px !important;
+  overflow:hidden !important;
+  padding:0 !important;
+  position:absolute !important;
+  white-space:nowrap !important;
+  width:1px !important;
+}
+
+.other-amount-tab-button:focus{
+  font-size:16px;
+  outline:3px solid var(--color_focus);
+  outline-offset:3px;
+  position:absolute;
+}
+
 .engrid-slideshow{
   --engrid-slideshow-transition-duration:600ms;
   display:grid;

@@ -13,6 +13,7 @@
   --color_cream: #fff9e5;
   --error__color: #ed541d;
   --error__color_faded: #fef5f1;
+  --color_focus: #f75f00;
 
   // TYPOGRAPHY DEFAULT
   --default_font-family: "Inter", var(--native-fonts__sans-serif);
@@ -101,7 +102,6 @@
   --donation-amount__button_font-size: 18px;
   --donation-amount__button_font-weight: 800;
   --donation-amount__button_line-height: 27px;
-  --donation-amount__button_padding: 18px 22px;
   --button_background-color: var(--color_gray);
   --button_background-color_hover: var(--color_gray);
   --donation-amount__button_background-color_checked: var(--color_orange);
@@ -209,11 +209,6 @@ p .signature-full {
   flex-basis: 100%;
 }
 
-.en__field__input--checkbox:focus-visible + .en__field__label {
-  outline: 2px solid var(--color_orange);
-  outline-offset: 4px;
-}
-
 [data-engrid-theme="aspca"] {
   &[data-engrid-subtheme="p2"] {
     --root_font-size: 16px;
@@ -255,6 +250,7 @@ p .signature-full {
     --button_border-radius: 1000px;
     --button_border-width: 2px;
     --button_line-height: 120%;
+    --button_padding: 12px 0 9px 0;
 
     --recurring-frequency__button_count: 3;
     --recurring-frequency__button_border-width: 2px;
@@ -276,7 +272,6 @@ p .signature-full {
     --donation-amount__button_border-color_checked: var(--color_tertiary);
     --donation-amount__button_background-color_checked: var(--color_white);
     --donation-amount__button_color_checked: var(--color_tertiary);
-    --donation-amount__button_padding: 16px 0;
 
     --submit__button_font-size: 18px;
     --submit__button_font-weight: 700;
@@ -324,7 +319,7 @@ p .signature-full {
     }
 
     .en__field__input--other {
-      --input_padding: 16px 16px;
+      --input_padding: 9px 16px 7px 16px;
     }
 
     .prominent {
@@ -360,7 +355,9 @@ p .signature-full {
     }
 
     .radio-to-buttons_donationAmt {
+      --fields_spacing-inline: 4px;
       --label_letter-spacing: 0%;
+      --button_background-color_hover: var(--color_blue);
     }
 
     .en__field--giveBySelect {
@@ -374,6 +371,7 @@ p .signature-full {
       --button_font-weight: 700;
       --button_font-size: 16px;
       --button_line-height: 120%;
+      --button_padding: 1ch 1.2ch;
       --label_letter-spacing: 0%;
 
       label {
@@ -390,6 +388,7 @@ p .signature-full {
         width: auto;
         margin: unset;
         max-height: 24px;
+        max-width: 200px;
       }
 
       label .google-pay,

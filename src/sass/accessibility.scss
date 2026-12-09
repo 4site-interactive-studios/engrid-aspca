@@ -1,0 +1,79 @@
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.en__field--recurrfreq .en__field__element--radio,
+.en__field--donationAmt .en__field__element--radio {
+  .en__field__item input:focus + label {
+    outline: 3px solid var(--color_focus);
+    outline-offset: 3px;
+    z-index: 2;
+    position: relative;
+  }
+}
+
+.give-by-select-wrapper .en__field--radio .en__field__element--radio {
+  .en__field__item input:focus + label {
+    outline: 3px solid var(--color_navy);
+    outline-offset: 3px;
+    z-index: 2;
+    position: relative;
+  }
+}
+
+.en__field--recurrfreq .en__field__element--radio,
+.en__field--donationAmt .en__field__element--radio,
+.give-by-select-wrapper .en__field--radio .en__field__element--radio {
+  .en__field__item input:not(:focus) + label {
+    z-index: 1;
+    position: relative;
+  }
+}
+
+.footer-primary-socials a:focus {
+  outline: 3px solid var(--color_focus);
+  outline-offset: 3px;
+  border-radius: 30px;
+}
+
+.en__component--premiumgiftblock
+  .en__pgList
+  .en__pg--selected
+  .en__pg__body
+  .en__pg__select:has(input:focus) {
+  outline: 3px solid var(--color_focus);
+  outline-offset: 3px;
+  border-radius: 30px;
+}
+
+.en__field__input--checkbox:focus-visible + .en__field__label {
+  outline: 2px solid var(--color_focus);
+  outline-offset: 4px;
+}
+
+.other-amount-tab-button:not(:focus) {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.other-amount-tab-button:focus {
+  position: absolute;
+  font-size: 16px;
+  outline: 3px solid var(--color_focus);
+  outline-offset: 3px;
+}
