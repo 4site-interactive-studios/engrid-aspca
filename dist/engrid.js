@@ -17,7 +17,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Wednesday, December 9, 2026 @ 11:36:22 ET
+ *  Date: Wednesday, December 9, 2026 @ 12:19:10 ET
  *  By: nick
  *  ENGrid styles: v0.28.14
  *  ENGrid scripts: v0.28.14
@@ -28373,18 +28373,24 @@ const customScript = function (App) {
     }
   }
 
-  // Mutation Observer for 4 seconds to check if "#ot-sdk-btn" appears, if it does, remove it's style attributes
+  // Mutation Observer for 4 seconds to check if "#ot-sdk-btn" appears
+  const setupOneTrustButton = button => {
+    button.removeAttribute("style");
+    button.addEventListener("click", event => {
+      event.preventDefault();
+    });
+  };
   const otButton = document.querySelector("#ot-sdk-btn");
   const footer = document.getElementById("bottom-footer");
   if (otButton) {
-    otButton.removeAttribute("style");
+    setupOneTrustButton(otButton);
   } else if (footer) {
     const observer = new MutationObserver((mutationsList, observer) => {
       for (const mutation of mutationsList) {
         if (mutation.type === "childList") {
           const otSdkBtn = document.querySelector("#ot-sdk-btn");
           if (otSdkBtn) {
-            otSdkBtn.removeAttribute("style");
+            setupOneTrustButton(otSdkBtn);
             observer.disconnect();
             break;
           }

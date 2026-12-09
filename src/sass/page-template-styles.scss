@@ -1107,6 +1107,19 @@ p .signature-full {
       a {
         margin-right: 24px;
       }
+      .ot-sdk-show-settings#ot-sdk-btn {
+        background-color: unset;
+        border: unset;
+        font-weight: 400;
+        padding: 0;
+        font-size: 14px;
+        font-family: var(--default_font-family);
+        text-decoration: underline;
+        display: inline-block;
+        &:hover {
+          text-decoration: none;
+        }
+      }
     }
     .footer-partnerships {
       grid-area: partnerships;
