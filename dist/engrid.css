@@ -19,7 +19,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Wednesday, December 9, 2026 @ 12:31:23 ET
+ *  Date: Monday, December 14, 2026 @ 14:56:43 ET
  *  By: nick
  *  ENGrid styles: v0.28.14
  *  ENGrid scripts: v0.28.14
@@ -8173,6 +8173,7 @@ body[data-engrid-debug]:before{
 [data-engrid-theme=aspca]{
   --color_orange:#f75f00;
   --color_navy:#002e4d;
+  --color_primary:var(--color_orange);
   --color_blue:#0089e5;
   --color_tertiary:#005e9e;
   --color_tertiary-light:#e5f3fc;
@@ -8228,7 +8229,6 @@ body[data-engrid-debug]:before{
   --donation-amount__button_font-size:18px;
   --donation-amount__button_font-weight:800;
   --donation-amount__button_line-height:27px;
-  --button_background-color:var(--color_gray);
   --button_background-color_hover:var(--color_gray);
   --donation-amount__button_background-color_checked:var(--color_orange);
   --donation-amount__button_background-color_hover:var(--color_blue);
@@ -8319,7 +8319,7 @@ p .signature-full{
   --h1_font-family:"Avant Garde", var(--default_font-family);
   --button_font-family:"Avant Garde", var(--default_font-family);
   --label_font-family:"Avant Garde", var(--default_font-family);
-  --input_border-radius:1000px;
+  --input_border-radius:40px;
   --input_padding:20px 28px;
   --input_line-height:150%;
   --label_font-size:12px;
@@ -8366,6 +8366,7 @@ p .signature-full{
   --submit__button_padding-bottom:24px;
   --submit__button_border-color:var(--color_orange);
   --submit__button_border-color_hover:var(--color_orange);
+  --ecard_thumnail-border-width:4px;
 }
 [data-engrid-theme=aspca][data-engrid-subtheme=p2] .body-footerOutside,[data-engrid-theme=aspca][data-engrid-subtheme=p2] .body-headerOutside{
   display:block !important;
@@ -8472,6 +8473,38 @@ p .signature-full{
 }
 [data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__field--giveBySelect input[type=radio]:checked+label .apple-pay,[data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__field--giveBySelect input[type=radio]:checked+label .bank,[data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__field--giveBySelect input[type=radio]:checked+label .daf,[data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__field--giveBySelect input[type=radio]:checked+label .google-pay,[data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__field--giveBySelect input[type=radio]:checked+label .venmo{
   filter:invert(100%);
+}
+[data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__ecardrecipients__email input,[data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__ecardrecipients__name input{
+  font-size:var(--input_font-size);
+  padding:var(--input_padding);
+}
+[data-engrid-theme=aspca][data-engrid-subtheme=p2] button.en__ecarditems__button.en__ecarditems__addrecipient{
+  padding:23px 18px !important;
+}
+[data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__ecardmessage h2,[data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__ecardrecipients__futureDelivery h2{
+  font-family:var(--label_font-family);
+  font-size:var(--label_font-size);
+  letter-spacing:var(--label_letter-spacing);
+  line-height:var(--label_line-height);
+  margin:0 auto 0 .25ch;
+  text-transform:uppercase;
+}
+[data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__ecarditems__showprev{
+  background-color:var(--button_background-color);
+  border-radius:var(--button_border-radius);
+  font-size:var(--button_font-size);
+  padding:var(--button_padding);
+  width:100%;
+}
+[data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__ecarditems__showprev:hover{
+  background-color:var(--button_background-color_hover);
+}
+[data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__ecarditems__thumb img{
+  border-radius:var(--input_border-radius);
+}
+[data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__ecardmessage__default{
+  margin-bottom:var(--fields_spacing-block);
+  margin-top:calc(var(--fields_spacing-inline)*.5);
 }
 @media screen and (max-width:599px){
   [data-engrid-theme=aspca][data-engrid-subtheme=p2] .give-by-select .en__field__item.en__field--giveBySelect{
@@ -9148,6 +9181,13 @@ p .signature-full{
   [data-engrid-theme=aspca]:not(#en__pagebuilder) .hideif-apple{
     display:none;
   }
+}
+[data-engrid-theme=aspca] .engrid-ecard-label{
+  display:block;
+  font-size:var(--default_font-size);
+  line-height:1.5;
+  margin-top:8px;
+  text-align:center;
 }
 [data-engrid-theme=aspca] .ecard-warning{
   background-color:#f44336;

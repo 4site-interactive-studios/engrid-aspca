@@ -4,6 +4,7 @@
 [data-engrid-theme="aspca"] {
   --color_orange: #f75f00;
   --color_navy: #002e4d;
+  --color_primary: var(--color_orange);
   --color_blue: #0089e5;
   --color_tertiary: #005e9e;
   --color_tertiary-light: #e5f3fc;
@@ -102,7 +103,6 @@
   --donation-amount__button_font-size: 18px;
   --donation-amount__button_font-weight: 800;
   --donation-amount__button_line-height: 27px;
-  --button_background-color: var(--color_gray);
   --button_background-color_hover: var(--color_gray);
   --donation-amount__button_background-color_checked: var(--color_orange);
   --donation-amount__button_background-color_hover: var(--color_blue);
@@ -227,7 +227,7 @@ p .signature-full {
     --button_font-family: "Avant Garde", var(--default_font-family);
     --label_font-family: "Avant Garde", var(--default_font-family);
 
-    --input_border-radius: 1000px;
+    --input_border-radius: 40px;
     --input_padding: 20px 28px;
     --input_line-height: 150%;
     --label_font-size: 12px;
@@ -279,6 +279,8 @@ p .signature-full {
     --submit__button_padding-bottom: 24px;
     --submit__button_border-color: var(--color_orange);
     --submit__button_border-color_hover: var(--color_orange);
+
+    --ecard_thumnail-border-width: 4px;
 
     .body-footerOutside,
     .body-headerOutside {
@@ -406,6 +408,49 @@ p .signature-full {
       input[type="radio"]:checked + label .daf {
         filter: invert(100%);
       }
+    }
+
+    .en__ecardrecipients__email input,
+    .en__ecardrecipients__name input {
+      padding: var(--input_padding);
+      font-size: var(--input_font-size);
+    }
+
+    button.en__ecarditems__button.en__ecarditems__addrecipient {
+      padding: 23px 18px !important;
+    }
+
+    .en__ecardmessage h2,
+    .en__ecardrecipients__futureDelivery h2 {
+      text-transform: uppercase;
+      font-size: var(--label_font-size);
+      font-family: var(--label_font-family);
+      line-height: var(--label_line-height);
+      letter-spacing: var(--label_letter-spacing);
+      margin-left: 0.25ch;
+      margin-right: auto;
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+
+    .en__ecarditems__showprev {
+      background-color: var(--button_background-color);
+      font-size: var(--button_font-size);
+      padding: var(--button_padding);
+      border-radius: var(--button_border-radius);
+      width: 100%;
+      &:hover {
+        background-color: var(--button_background-color_hover);
+      }
+    }
+
+    .en__ecarditems__thumb img {
+      border-radius: var(--input_border-radius);
+    }
+
+    .en__ecardmessage__default {
+      margin-bottom: var(--fields_spacing-block);
+      margin-top: calc(var(--fields_spacing-inline) * 0.5);
     }
 
     @media screen and (max-width: 599px) {
@@ -1232,6 +1277,14 @@ p .signature-full {
   }
 
   // start ECARD
+  .engrid-ecard-label {
+    display: block;
+    margin-top: 8px;
+    font-size: var(--default_font-size);
+    line-height: 1.5;
+    text-align: center;
+  }
+
   .ecard-warning {
     background-color: #f44336;
     padding: 10px;

@@ -17,7 +17,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Wednesday, December 9, 2026 @ 12:31:23 ET
+ *  Date: Monday, December 14, 2026 @ 14:56:43 ET
  *  By: nick
  *  ENGrid styles: v0.28.14
  *  ENGrid scripts: v0.28.14
@@ -28565,6 +28565,36 @@ class ImpactStatements {
     });
   }
 }
+;// ./src/scripts/ecard_labels.ts
+
+class EcardLabels {
+  constructor() {
+    if (engrid_ENGrid.getPageType() !== "ECARD") return;
+    document.querySelectorAll(".en__ecarditems__thumb").forEach(thumb => this.addLabel(thumb));
+  }
+  addLabel(thumb) {
+    const image = thumb.querySelector("img");
+    if (!image) return;
+    const text = this.getLabelText(image);
+    if (!text || thumb.querySelector(".engrid-ecard-label")) return;
+    const label = document.createElement("span");
+    label.className = "engrid-ecard-label";
+    label.textContent = text;
+    thumb.appendChild(label);
+  }
+  getLabelText(image) {
+    let filename;
+    try {
+      const url = new URL(image.src, document.baseURI);
+      filename = url.pathname.substring(url.pathname.lastIndexOf("/") + 1);
+    } catch {
+      return null;
+    }
+    const match = filename.match(/^ecard_(.+)_thumb\.[^.]+$/i);
+    if (!match) return null;
+    return match[1].split("_").filter(Boolean).map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()).join(" ");
+  }
+}
 ;// ./src/scripts/accordions.ts
 
 let accordionCount = 0;
@@ -28774,6 +28804,7 @@ class Accessibility {
 
 
 
+
 const options = {
   applePay: false,
   CapitalizeFields: true,
@@ -28813,6 +28844,7 @@ const options = {
     new LegacySocialShare();
     new InformMethod(App);
     new ImpactStatements();
+    new EcardLabels();
     new Accordions();
     new Accessibility();
   },

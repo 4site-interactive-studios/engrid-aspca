@@ -6,6 +6,7 @@ import { customScript, updateBodyTitleHeight } from "./scripts/main";
 import { LegacySocialShare } from "./scripts/legacy_social_share";
 import { InformMethod } from "./scripts/inform_method";
 import { ImpactStatements } from "./scripts/impact_statements";
+import { EcardLabels } from "./scripts/ecard_labels";
 import { Accordions } from "./scripts/accordions";
 import Accessibility from "./scripts/accessibility";
 
@@ -48,6 +49,7 @@ const options: Options = {
     new LegacySocialShare();
     new InformMethod(App);
     new ImpactStatements();
+    new EcardLabels();
     new Accordions();
     new Accessibility();
   },
