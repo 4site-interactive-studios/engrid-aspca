@@ -239,6 +239,8 @@ p .signature-full {
     --checkbox_border-width: 1px;
     --checkbox_border-color: #8f8f8f;
 
+    --textarea_border-radius: 10px;
+
     --engrid__body-headerOutside_margin: 80px 0 0 0;
     --engrid__body-footerOutside_margin: 0 0 80px 0;
     --engrid__body-header_padding: 64px 64px 0 64px;
@@ -247,7 +249,7 @@ p .signature-full {
     --engrid__body_border-radius: 24px;
 
     --button_font-size: 16px;
-    --button_border-radius: 1000px;
+    --button_border-radius: 40px;
     --button_border-width: 2px;
     --button_line-height: 120%;
     --button_padding: 12px 0 9px 0;
@@ -434,6 +436,7 @@ p .signature-full {
     }
 
     .en__ecarditems__showprev {
+      --button_background-color_hover: var(--color_orange);
       background-color: var(--button_background-color);
       font-size: var(--button_font-size);
       padding: var(--button_padding);
@@ -446,6 +449,11 @@ p .signature-full {
 
     .en__ecarditems__thumb img {
       border-radius: var(--input_border-radius);
+      box-shadow: unset;
+      &:hover {
+        border: var(--ecard_thumnail-border-width) solid var(--color_blue) !important;
+        box-shadow: unset;
+      }
     }
 
     .en__ecardmessage__default {
