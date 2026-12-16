@@ -60,6 +60,14 @@ export const customScript = function (App) {
         "https://bd6ca9cefa6fb6e0adf1-c2f9aa1adb9f60a775f60074e4c86031.ssl.cf5.rackcdn.com/20014/payment-type-daf.svg?v=1794326459000"
       );
     }
+    const dafPayColorElement =
+      giveBySelectWrapper.querySelector("img.daf-color");
+    if (dafPayColorElement) {
+      dafPayColorElement.setAttribute(
+        "src",
+        "https://bd6ca9cefa6fb6e0adf1-c2f9aa1adb9f60a775f60074e4c86031.ssl.cf5.rackcdn.com/20014/payment-type-daf-c.svg?v=1794326459000"
+      );
+    }
     const bankElement = giveBySelectWrapper.querySelector("img.bank");
     if (bankElement) {
       bankElement.setAttribute(

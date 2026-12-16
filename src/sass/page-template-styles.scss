@@ -1258,11 +1258,16 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer]
       .footer-primary-copy {
         grid-area: copy;
         display: flex;
+        flex-direction: column;
         justify-content: center;
         align-items: center;
         text-align: center;
-        font-size: 20px;
+        font-size: 18px;
         line-height: 160%;
+        img {
+          max-width: 250px;
+          margin-bottom: 12px;
+        }
       }
       .footer-primary-socials {
         grid-area: socials;

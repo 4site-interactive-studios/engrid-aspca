@@ -17,7 +17,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Wednesday, December 16, 2026 @ 11:13:29 ET
+ *  Date: Wednesday, December 16, 2026 @ 14:07:06 ET
  *  By: nick
  *  ENGrid styles: v0.28.14
  *  ENGrid scripts: v0.28.14
@@ -28358,6 +28358,10 @@ const customScript = function (App) {
     const dafPayElement = giveBySelectWrapper.querySelector("img.daf");
     if (dafPayElement) {
       dafPayElement.setAttribute("src", "https://bd6ca9cefa6fb6e0adf1-c2f9aa1adb9f60a775f60074e4c86031.ssl.cf5.rackcdn.com/20014/payment-type-daf.svg?v=1794326459000");
+    }
+    const dafPayColorElement = giveBySelectWrapper.querySelector("img.daf-color");
+    if (dafPayColorElement) {
+      dafPayColorElement.setAttribute("src", "https://bd6ca9cefa6fb6e0adf1-c2f9aa1adb9f60a775f60074e4c86031.ssl.cf5.rackcdn.com/20014/payment-type-daf-c.svg?v=1794326459000");
     }
     const bankElement = giveBySelectWrapper.querySelector("img.bank");
     if (bankElement) {
