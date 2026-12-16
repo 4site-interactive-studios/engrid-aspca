@@ -445,6 +445,33 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer]
       --input_padding: 9px 16px 7px 16px;
     }
 
+    .en__field--donationAmt {
+      // ENGrid can check the preceding "Other" radio without setting the active class.
+      .en__field__item--other:has(> .en__field__input--other:is(:focus, :active)),
+      &.en__field--withOther--active .en__field__item--other,
+      .en__field__item:has(> .en__field__input--radio:checked)
+        + .en__field__item--other {
+        position: relative;
+
+        &::before {
+          content: "$";
+          position: absolute;
+          top: 52%;
+          left: calc(var(--fields_spacing-inline) + 18px);
+          transform: translateY(-50%);
+          color: inherit;
+          font-family: var(--label_font-family);
+          font-size: var(--input_font-size);
+          pointer-events: none;
+        }
+
+        > .en__field__input--other {
+          --input_padding: 9px 16px 7px 30px;
+          --input_placeholder-color: transparent;
+        }
+      }
+    }
+
     .prominent {
       --fields_spacing-block: 0;
       padding: 12px;

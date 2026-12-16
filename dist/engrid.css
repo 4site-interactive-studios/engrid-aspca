@@ -19,7 +19,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Tuesday, December 15, 2026 @ 15:17:32 ET
+ *  Date: Wednesday, December 16, 2026 @ 11:13:29 ET
  *  By: nick
  *  ENGrid styles: v0.28.14
  *  ENGrid scripts: v0.28.14
@@ -8500,6 +8500,24 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer] .en__component--advrow .b
 }
 [data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__field__input--other{
   --input_padding:9px 16px 7px 16px;
+}
+[data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__field--donationAmt .en__field__item--other:has(>.en__field__input--other:is(:focus,:active)),[data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__field--donationAmt .en__field__item:has(>.en__field__input--radio:checked)+.en__field__item--other,[data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__field--donationAmt.en__field--withOther--active .en__field__item--other{
+  position:relative;
+}
+[data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__field--donationAmt .en__field__item--other:has(>.en__field__input--other:is(:focus,:active)):before,[data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__field--donationAmt .en__field__item:has(>.en__field__input--radio:checked)+.en__field__item--other:before,[data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__field--donationAmt.en__field--withOther--active .en__field__item--other:before{
+  color:inherit;
+  content:"$";
+  font-family:var(--label_font-family);
+  font-size:var(--input_font-size);
+  left:calc(var(--fields_spacing-inline) + 18px);
+  pointer-events:none;
+  position:absolute;
+  top:52%;
+  transform:translateY(-50%);
+}
+[data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__field--donationAmt .en__field__item--other:has(>.en__field__input--other:is(:focus,:active))>.en__field__input--other,[data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__field--donationAmt .en__field__item:has(>.en__field__input--radio:checked)+.en__field__item--other>.en__field__input--other,[data-engrid-theme=aspca][data-engrid-subtheme=p2] .en__field--donationAmt.en__field--withOther--active .en__field__item--other>.en__field__input--other{
+  --input_padding:9px 16px 7px 30px;
+  --input_placeholder-color:#0000;
 }
 [data-engrid-theme=aspca][data-engrid-subtheme=p2] .prominent{
   --fields_spacing-block:0;
