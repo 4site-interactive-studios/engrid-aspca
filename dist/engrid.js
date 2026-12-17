@@ -17,7 +17,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Thursday, December 17, 2026 @ 12:36:08 ET
+ *  Date: Thursday, December 17, 2026 @ 14:13:15 ET
  *  By: nick
  *  ENGrid styles: v0.28.14
  *  ENGrid scripts: v0.28.14
@@ -28571,10 +28571,25 @@ class ImpactStatements {
 }
 ;// ./src/scripts/ecard_labels.ts
 
+
 class EcardLabels {
   constructor() {
-    if (engrid_ENGrid.getPageType() !== "ECARD") return;
-    document.querySelectorAll(".en__ecarditems__thumb").forEach(thumb => this.addLabel(thumb));
+    _defineProperty(this, "giftReasonCapable", false);
+    _defineProperty(this, "selectedGiftReason", null);
+    _defineProperty(this, "iframeVisible", false);
+    _defineProperty(this, "handshakeAttempts", 0);
+    _defineProperty(this, "handshakeTimer", null);
+    const pageType = engrid_ENGrid.getPageType();
+    if (pageType === "DONATION") {
+      this.setupDonationPage();
+      return;
+    }
+    if (pageType !== "ECARD") return;
+    const thumbs = Array.from(document.querySelectorAll(".en__ecarditems__thumb"));
+    thumbs.forEach(thumb => this.addLabel(thumb));
+    if (thumbs.length && this.inIframe()) {
+      this.setupEmbeddedEcardPage(thumbs);
+    }
   }
   addLabel(thumb) {
     const image = thumb.querySelector("img");
@@ -28597,6 +28612,121 @@ class EcardLabels {
     const match = filename.match(/^ecard_(.+)_thumb\.[^.]+$/i);
     if (!match) return null;
     return match[1].split("_").filter(Boolean).map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()).join(" ");
+  }
+  getGiftReason(image) {
+    return this.getLabelText(image)?.toLowerCase().replace(/\s+/g, "_") || null;
+  }
+  setupEmbeddedEcardPage(thumbs) {
+    const syncSelectedGiftReason = () => {
+      const selectedThumb = thumbs.find(thumb => thumb.classList.contains("thumb--active"));
+      const image = selectedThumb?.querySelector("img");
+      this.selectedGiftReason = image ? this.getGiftReason(image) : null;
+      this.sendSelectedGiftReason();
+    };
+    const observer = new MutationObserver(syncSelectedGiftReason);
+    thumbs.forEach(thumb => {
+      observer.observe(thumb, {
+        attributes: true,
+        attributeFilter: ["class"]
+      });
+    });
+    syncSelectedGiftReason();
+    const iframe = window.frameElement;
+    if (!iframe) return;
+    this.iframeVisible = this.isIframeVisible(iframe);
+    const syncIframeVisibility = () => {
+      const visible = this.isIframeVisible(iframe);
+      const becameVisible = visible && !this.iframeVisible;
+      this.iframeVisible = visible;
+      if (becameVisible) this.sendSelectedGiftReason();
+    };
+    const visibilityObserver = new MutationObserver(syncIframeVisibility);
+    let visibilityTarget = iframe;
+    while (visibilityTarget) {
+      visibilityObserver.observe(visibilityTarget, {
+        attributes: true,
+        attributeFilter: ["class", "hidden", "style"]
+      });
+      visibilityTarget = visibilityTarget.parentElement;
+    }
+    iframe.ownerDocument.defaultView?.addEventListener("resize", syncIframeVisibility);
+    window.addEventListener("message", e => {
+      if (e.source !== window.parent || e.origin !== location.origin || e.data?.action !== "ecard_gift_reason_available") {
+        return;
+      }
+      this.giftReasonCapable = true;
+      if (this.handshakeTimer) {
+        clearInterval(this.handshakeTimer);
+        this.handshakeTimer = null;
+      }
+      syncSelectedGiftReason();
+    });
+    this.sendGiftReasonHandshake();
+    this.handshakeTimer = setInterval(() => this.sendGiftReasonHandshake(), 250);
+  }
+  sendGiftReasonHandshake() {
+    window.parent.postMessage({
+      action: "ecard_gift_reason_handshake"
+    }, location.origin);
+    this.handshakeAttempts++;
+    if (this.handshakeAttempts >= 8 && this.handshakeTimer) {
+      clearInterval(this.handshakeTimer);
+      this.handshakeTimer = null;
+    }
+  }
+  sendSelectedGiftReason() {
+    const iframe = window.frameElement;
+    if (!this.giftReasonCapable || !this.selectedGiftReason || !iframe || !this.isIframeVisible(iframe)) {
+      return;
+    }
+    window.parent.postMessage({
+      action: "set_ecard_gift_reason",
+      value: this.selectedGiftReason
+    }, location.origin);
+  }
+  isIframeVisible(iframe) {
+    if (!iframe.getClientRects().length) return false;
+    const view = iframe.ownerDocument.defaultView;
+    if (!view) return false;
+    const style = view.getComputedStyle(iframe);
+    return style.display !== "none" && style.visibility !== "hidden";
+  }
+  setupDonationPage() {
+    const select = document.querySelector('select[name="transaction.gftrsn"]');
+    if (!select) return;
+    window.addEventListener("message", e => {
+      if (e.origin !== location.origin || !e.data?.action) return;
+      if (!this.getIframeBySource(e.source)) return;
+      switch (e.data.action) {
+        case "ecard_gift_reason_handshake":
+          e.source.postMessage({
+            action: "ecard_gift_reason_available"
+          }, e.origin);
+          break;
+        case "set_ecard_gift_reason":
+          this.setGiftReason(select, e.data.value);
+          break;
+      }
+    });
+  }
+  setGiftReason(select, value) {
+    if (!Array.from(select.options).some(option => option.value === value) || select.value === value) {
+      return;
+    }
+    select.value = value;
+    select.dispatchEvent(new Event("change", {
+      bubbles: true
+    }));
+  }
+  getIframeBySource(source) {
+    return Array.from(document.querySelectorAll("iframe")).find(iframe => iframe.contentWindow === source) || null;
+  }
+  inIframe() {
+    try {
+      return window.self !== window.top;
+    } catch (e) {
+      return true;
+    }
   }
 }
 ;// ./src/scripts/accordions.ts
