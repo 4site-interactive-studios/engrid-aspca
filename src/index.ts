@@ -9,6 +9,7 @@ import { ImpactStatements } from "./scripts/impact_statements";
 import { EcardLabels } from "./scripts/ecard_labels";
 import { Accordions } from "./scripts/accordions";
 import Accessibility from "./scripts/accessibility";
+import { RecentSigners } from "./scripts/recent_signers";
 
 const options: Options = {
   applePay: false,
@@ -52,6 +53,7 @@ const options: Options = {
     new EcardLabels();
     new Accordions();
     new Accessibility();
+    new RecentSigners();
   },
   onResize: () => {
     updateBodyTitleHeight();

@@ -113,6 +113,8 @@
   --give-by-select__button_background-color_checked: var(--color_orange);
 
   --radio-to-buttons__button_count: 2;
+
+  --click-to-expand__copy-area_height: 250px;
 }
 
 /* Add your custom theme styles here */
@@ -265,6 +267,167 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer]
   }
   .en__pg__select {
     margin-right: 10px;
+  }
+
+  .blue-box {
+    margin-top: 0;
+    background-color: var(--color_navy);
+    color: var(--color_white);
+    padding: 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-family: var(--bold_font-family);
+    &.caret-bottom {
+      position: relative;
+      &::after {
+        content: "";
+        position: absolute;
+        bottom: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-width: 10px;
+        border-style: solid;
+        border-color: var(--color_navy) transparent transparent transparent;
+      }
+    }
+  }
+
+  .orange-box {
+    background-color: var(--color_orange);
+    color: var(--color_white);
+    padding: 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    font-family: var(--bold_font-family);
+    &.caret-top {
+      position: relative;
+      &::before {
+        content: "";
+        position: absolute;
+        top: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        border-width: 10px;
+        border-style: solid;
+        border-color: transparent transparent var(--color_orange) transparent;
+      }
+    }
+  }
+
+  // If blue box has an orange box below it, remove the bottom radius of the blue box and the top radius of the orange box to make them appear as one box.
+  .blue-box + .orange-box {
+    margin-top: 0;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+  }
+  .blue-box:has(+ .orange-box) {
+    margin-bottom: 0;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+
+  .tan-box {
+    background-color: var(--color_cream);
+    color: var(--color_navy);
+    border-radius: 10px;
+    padding: 12px;
+    font-size: 14px;
+    --p_font-size: 14px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .pledge-box {
+    padding: 1px;
+    margin: auto;
+    width: 280px;
+    height: 3.2em;
+    -ms-transform: rotate(-1.4deg);
+    -webkit-transform: rotate(-1.4deg);
+    transform: rotate(-1.4deg);
+    background-color: #002e4d;
+    box-shadow: 1px 4px 5px #cfd4d9;
+    text-align: center;
+    border: 0px;
+    font-size: 22px;
+    padding: 20px;
+    color: #ffffff;
+    font-weight: 700;
+    font-family: var(--h1_font-family);
+  }
+
+  .pledge-checklist {
+    li {
+      position: relative;
+      display: inline-block;
+      margin-left: 78.5px;
+      min-height: 69px;
+      font-size: 20px;
+      &::before {
+        position: absolute;
+        display: inline-block;
+        content: "";
+        background-image: url("https://bd6ca9cefa6fb6e0adf1-c2f9aa1adb9f60a775f60074e4c86031.ssl.cf5.rackcdn.com/20014/advo-brigade-round-checkmark.webp?v=1797454281000");
+        background-size: contain;
+        width: 48px;
+        height: 43px;
+        margin-bottom: 10px;
+        left: -78.5px;
+      }
+    }
+  }
+
+  .recent-signers {
+    width: 100%;
+    th,
+    td {
+      text-align: left;
+      padding: 3px;
+    }
+    tr {
+      background-color: #f0f0f0;
+    }
+    tr:nth-child(even) {
+      background-color: #dfdfdf;
+    }
+    thead tr {
+      background-color: unset;
+    }
+  }
+
+  .enWidget--progressBar {
+    padding: 0;
+    color: var(--color_black);
+    font-family: var(--default_font-family);
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 40px;
+    background-color: var(--color_navy);
+    padding: 10px 30px 20px 30px;
+    border-radius: 10px;
+    border: 1px solid var(--color_blue);
+    margin-bottom: 20px;
+
+    .enWidget__copy--above {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      margin-bottom: 0px;
+      p {
+        color: var(--color_white);
+        font-weight: 700;
+        font-size: 24px;
+        font-weight: bold;
+        line-height: 1.5em;
+        margin: 0;
+        font-family: var(--h1_font-family);
+      }
+      p:nth-child(2) {
+        text-align: right;
+      }
+    }
+    .enWidget__copy--below:not(:has(*)) {
+      display: none;
+    }
   }
 
   &[data-engrid-subtheme="p2"] {
@@ -948,74 +1111,6 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer]
       opacity: 0.8;
     }
 
-    .blue-box {
-      margin-top: 0;
-      background-color: var(--color_navy);
-      color: var(--color_white);
-      padding: 20px;
-      border-radius: 10px;
-      font-weight: bold;
-      font-family: var(--bold_font-family);
-      &.caret-bottom {
-        position: relative;
-        &::after {
-          content: "";
-          position: absolute;
-          bottom: -20px;
-          left: 50%;
-          transform: translateX(-50%);
-          border-width: 10px;
-          border-style: solid;
-          border-color: var(--color_navy) transparent transparent transparent;
-        }
-      }
-    }
-
-    .orange-box {
-      background-color: var(--color_orange);
-      color: var(--color_white);
-      padding: 20px;
-      border-radius: 10px;
-      font-weight: bold;
-      font-family: var(--bold_font-family);
-      &.caret-top {
-        position: relative;
-        &::before {
-          content: "";
-          position: absolute;
-          top: -20px;
-          left: 50%;
-          transform: translateX(-50%);
-          border-width: 10px;
-          border-style: solid;
-          border-color: transparent transparent var(--color_orange) transparent;
-        }
-      }
-    }
-
-    // If blue box has an orange box below it, remove the bottom radius of the blue box and the top radius of the orange box to make them appear as one box.
-    .blue-box + .orange-box {
-      margin-top: 0;
-      border-top-left-radius: 0;
-      border-top-right-radius: 0;
-    }
-    .blue-box:has(+ .orange-box) {
-      margin-bottom: 0;
-      border-bottom-left-radius: 0;
-      border-bottom-right-radius: 0;
-    }
-
-    .tan-box {
-      background-color: var(--color_cream);
-      color: var(--color_navy);
-      border-radius: 10px;
-      padding: 12px;
-      font-size: 14px;
-      --p_font-size: 14px;
-      font-weight: 600;
-      text-align: center;
-    }
-
     // start Premiums
     .en__pg__body {
       --h2_font-size: 20px;
@@ -1622,6 +1717,10 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer]
 
   @mixin until-extra-large {
     // STYLES
+    &[data-engrid-subtheme="p2"][data-engrid-layout="centercenter2col"] {
+      --engrid__body-main_padding: 32px 32px 0 32px;
+      --engrid__body-bottom_padding: 0px 32px 32px 32px;
+    }
   }
 
   @mixin from-extra-large {

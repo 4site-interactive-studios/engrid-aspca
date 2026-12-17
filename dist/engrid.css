@@ -19,7 +19,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Wednesday, December 16, 2026 @ 14:07:06 ET
+ *  Date: Thursday, December 17, 2026 @ 12:36:08 ET
  *  By: nick
  *  ENGrid styles: v0.28.14
  *  ENGrid scripts: v0.28.14
@@ -8238,6 +8238,7 @@ body[data-engrid-debug]:before{
   --give-annual-donation-amount-appended-label:"";
   --give-by-select__button_background-color_checked:var(--color_orange);
   --radio-to-buttons__button_count:2;
+  --click-to-expand__copy-area_height:250px;
 }
 body:not(#en__pagebuilder)[data-engrid-no-body-footer] .en__component--advrow .body-footer{
   display:none;
@@ -8363,6 +8364,149 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer] .en__component--advrow .b
 }
 [data-engrid-theme=aspca] .en__pg__select{
   margin-right:10px;
+}
+[data-engrid-theme=aspca] .blue-box{
+  background-color:var(--color_navy);
+  border-radius:10px;
+  color:var(--color_white);
+  font-family:var(--bold_font-family);
+  font-weight:700;
+  margin-top:0;
+  padding:20px;
+}
+[data-engrid-theme=aspca] .blue-box.caret-bottom{
+  position:relative;
+}
+[data-engrid-theme=aspca] .blue-box.caret-bottom:after{
+  border-color:var(--color_navy) #0000 #0000 #0000;
+  border-style:solid;
+  border-width:10px;
+  bottom:-20px;
+  content:"";
+  left:50%;
+  position:absolute;
+  transform:translateX(-50%);
+}
+[data-engrid-theme=aspca] .orange-box{
+  background-color:var(--color_orange);
+  border-radius:10px;
+  color:var(--color_white);
+  font-family:var(--bold_font-family);
+  font-weight:700;
+  padding:20px;
+}
+[data-engrid-theme=aspca] .orange-box.caret-top{
+  position:relative;
+}
+[data-engrid-theme=aspca] .orange-box.caret-top:before{
+  border-color:#0000 #0000 var(--color_orange) #0000;
+  border-style:solid;
+  border-width:10px;
+  content:"";
+  left:50%;
+  position:absolute;
+  top:-20px;
+  transform:translateX(-50%);
+}
+[data-engrid-theme=aspca] .blue-box+.orange-box{
+  border-top-left-radius:0;
+  border-top-right-radius:0;
+  margin-top:0;
+}
+[data-engrid-theme=aspca] .blue-box:has(+.orange-box){
+  border-bottom-left-radius:0;
+  border-bottom-right-radius:0;
+  margin-bottom:0;
+}
+[data-engrid-theme=aspca] .tan-box{
+  --p_font-size:14px;
+  background-color:var(--color_cream);
+  border-radius:10px;
+  color:var(--color_navy);
+  font-size:14px;
+  font-weight:600;
+  padding:12px;
+  text-align:center;
+}
+[data-engrid-theme=aspca] .pledge-box{
+  background-color:#002e4d;
+  border:0;
+  box-shadow:1px 4px 5px #cfd4d9;
+  color:#fff;
+  font-family:var(--h1_font-family);
+  font-size:22px;
+  font-weight:700;
+  height:3.2em;
+  margin:auto;
+  padding:20px;
+  text-align:center;
+  transform:rotate(-1.4deg);
+  width:280px;
+}
+[data-engrid-theme=aspca] .pledge-checklist li{
+  display:inline-block;
+  font-size:20px;
+  margin-left:78.5px;
+  min-height:69px;
+  position:relative;
+}
+[data-engrid-theme=aspca] .pledge-checklist li:before{
+  background-image:url(https://bd6ca9cefa6fb6e0adf1-c2f9aa1adb9f60a775f60074e4c86031.ssl.cf5.rackcdn.com/20014/advo-brigade-round-checkmark.webp?v=1797454281000);
+  background-size:contain;
+  content:"";
+  display:inline-block;
+  height:43px;
+  left:-78.5px;
+  margin-bottom:10px;
+  position:absolute;
+  width:48px;
+}
+[data-engrid-theme=aspca] .recent-signers{
+  width:100%;
+}
+[data-engrid-theme=aspca] .recent-signers td,[data-engrid-theme=aspca] .recent-signers th{
+  padding:3px;
+  text-align:left;
+}
+[data-engrid-theme=aspca] .recent-signers tr{
+  background-color:#f0f0f0;
+}
+[data-engrid-theme=aspca] .recent-signers tr:nth-child(2n){
+  background-color:#dfdfdf;
+}
+[data-engrid-theme=aspca] .recent-signers thead tr{
+  background-color:unset;
+}
+[data-engrid-theme=aspca] .enWidget--progressBar{
+  background-color:var(--color_navy);
+  border:1px solid var(--color_blue);
+  border-radius:10px;
+  color:var(--color_black);
+  font-family:var(--default_font-family);
+  font-size:32px;
+  font-weight:500;
+  line-height:40px;
+  margin-bottom:20px;
+  padding:10px 30px 20px;
+}
+[data-engrid-theme=aspca] .enWidget--progressBar .enWidget__copy--above{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  margin-bottom:0;
+}
+[data-engrid-theme=aspca] .enWidget--progressBar .enWidget__copy--above p{
+  color:var(--color_white);
+  font-family:var(--h1_font-family);
+  font-size:24px;
+  font-weight:700;
+  line-height:1.5em;
+  margin:0;
+}
+[data-engrid-theme=aspca] .enWidget--progressBar .enWidget__copy--above p:nth-child(2){
+  text-align:right;
+}
+[data-engrid-theme=aspca] .enWidget--progressBar .enWidget__copy--below:not(:has(*)){
+  display:none;
 }
 [data-engrid-theme=aspca][data-engrid-subtheme=p2]{
   --engrid__page_background-color:var(--color_cream);
@@ -8874,69 +9018,6 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer] .en__component--advrow .b
   font-weight:800;
   opacity:.8;
   text-transform:uppercase;
-}
-[data-engrid-theme=aspca][data-engrid-subtheme=replica] .blue-box{
-  background-color:var(--color_navy);
-  border-radius:10px;
-  color:var(--color_white);
-  font-family:var(--bold_font-family);
-  font-weight:700;
-  margin-top:0;
-  padding:20px;
-}
-[data-engrid-theme=aspca][data-engrid-subtheme=replica] .blue-box.caret-bottom{
-  position:relative;
-}
-[data-engrid-theme=aspca][data-engrid-subtheme=replica] .blue-box.caret-bottom:after{
-  border-color:var(--color_navy) #0000 #0000 #0000;
-  border-style:solid;
-  border-width:10px;
-  bottom:-20px;
-  content:"";
-  left:50%;
-  position:absolute;
-  transform:translateX(-50%);
-}
-[data-engrid-theme=aspca][data-engrid-subtheme=replica] .orange-box{
-  background-color:var(--color_orange);
-  border-radius:10px;
-  color:var(--color_white);
-  font-family:var(--bold_font-family);
-  font-weight:700;
-  padding:20px;
-}
-[data-engrid-theme=aspca][data-engrid-subtheme=replica] .orange-box.caret-top{
-  position:relative;
-}
-[data-engrid-theme=aspca][data-engrid-subtheme=replica] .orange-box.caret-top:before{
-  border-color:#0000 #0000 var(--color_orange) #0000;
-  border-style:solid;
-  border-width:10px;
-  content:"";
-  left:50%;
-  position:absolute;
-  top:-20px;
-  transform:translateX(-50%);
-}
-[data-engrid-theme=aspca][data-engrid-subtheme=replica] .blue-box+.orange-box{
-  border-top-left-radius:0;
-  border-top-right-radius:0;
-  margin-top:0;
-}
-[data-engrid-theme=aspca][data-engrid-subtheme=replica] .blue-box:has(+.orange-box){
-  border-bottom-left-radius:0;
-  border-bottom-right-radius:0;
-  margin-bottom:0;
-}
-[data-engrid-theme=aspca][data-engrid-subtheme=replica] .tan-box{
-  --p_font-size:14px;
-  background-color:var(--color_cream);
-  border-radius:10px;
-  color:var(--color_navy);
-  font-size:14px;
-  font-weight:600;
-  padding:12px;
-  text-align:center;
 }
 [data-engrid-theme=aspca][data-engrid-subtheme=replica] .en__pg__body{
   --h2_font-size:20px;
@@ -9450,6 +9531,12 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer] .en__component--advrow .b
     border-top:unset;
     margin-left:auto;
     max-width:626px;
+  }
+}
+@media (max-width:1199px){
+  [data-engrid-theme=aspca][data-engrid-layout][data-engrid-subtheme=p2][data-engrid-layout=centercenter2col]{
+    --engrid__body-main_padding:32px 32px 0 32px;
+    --engrid__body-bottom_padding:0px 32px 32px 32px;
   }
 }
 @media (min-width:1200px){
