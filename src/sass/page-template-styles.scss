@@ -18,7 +18,7 @@
 
   // TYPOGRAPHY DEFAULT
   --default_font-family: "Inter", var(--native-fonts__sans-serif);
-  --bold_font-family: "Inter", var(--default_font-family);
+  --bold_font-family: "Avant Garde", var(--default_font-family);
   --default_color: var(--color_black);
   --default_font-size: var(--root_font-size);
   // --default_font-weight: initial;
@@ -273,10 +273,12 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer]
     margin-top: 0;
     background-color: var(--color_navy);
     color: var(--color_white);
-    padding: 20px;
+    padding: 10px;
     border-radius: 10px;
-    font-weight: bold;
+    font-weight: 700;
     font-family: var(--bold_font-family);
+    text-align: center;
+    font-size: 1.2rem;
     &.caret-bottom {
       position: relative;
       &::after {
@@ -295,10 +297,12 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer]
   .orange-box {
     background-color: var(--color_orange);
     color: var(--color_white);
-    padding: 20px;
+    padding: 10px;
     border-radius: 10px;
-    font-weight: bold;
+    font-weight: 700;
     font-family: var(--bold_font-family);
+    text-align: center;
+    font-size: 1.2rem;
     &.caret-top {
       position: relative;
       &::before {
@@ -373,6 +377,41 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer]
         height: 43px;
         margin-bottom: 10px;
         left: -78.5px;
+      }
+    }
+  }
+
+  .animal-list {
+    li {
+      position: relative;
+      display: inline-block;
+      margin-left: 38.5px;
+      min-height: 45px;
+      font-size: 18px;
+      &::before {
+        position: absolute;
+        display: inline-block;
+        content: "";
+        background-size: contain;
+        width: 30px;
+        height: 30px;
+        margin-bottom: 15px;
+        left: -38.5px;
+      }
+      &.dog::before {
+        background-image: url("https://bd6ca9cefa6fb6e0adf1-c2f9aa1adb9f60a775f60074e4c86031.ssl.cf5.rackcdn.com/20014/Dog.svg?v=1797454281000");
+      }
+      &.cat::before {
+        background-image: url("https://bd6ca9cefa6fb6e0adf1-c2f9aa1adb9f60a775f60074e4c86031.ssl.cf5.rackcdn.com/20014/Cat.svg?v=1797454281000");
+      }
+      &.cow::before {
+        background-image: url("https://bd6ca9cefa6fb6e0adf1-c2f9aa1adb9f60a775f60074e4c86031.ssl.cf5.rackcdn.com/20014/Cow.svg?v=1797454281000");
+      }
+      &.horse::before {
+        background-image: url("https://bd6ca9cefa6fb6e0adf1-c2f9aa1adb9f60a775f60074e4c86031.ssl.cf5.rackcdn.com/20014/Horse.svg?v=1797454281000");
+      }
+      &.pig::before {
+        background-image: url("https://bd6ca9cefa6fb6e0adf1-c2f9aa1adb9f60a775f60074e4c86031.ssl.cf5.rackcdn.com/20014/Pig.svg?v=1797454281000");
       }
     }
   }
@@ -527,6 +566,7 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer]
 
       --engrid__body-main_padding: 64px 64px 0 64px;
       --engrid__body-bottom_padding: 0 64px 64px 64px;
+      --engrid__body-top_padding: 32px 64px 0 64px;
 
       --engrid__body-headerOutside_padding: 0 0 0 0;
       --engrid__body-headerOutside_margin: 0 0 0 0;
@@ -535,6 +575,10 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer]
       .content-preFooter,
       .content-footer {
         grid-column: pc-start / pc-end;
+      }
+
+      .tan-box {
+        background-color: white;
       }
 
       .body-main {
