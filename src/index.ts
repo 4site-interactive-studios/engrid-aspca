@@ -11,6 +11,7 @@ import { ETTMessages } from "./scripts/ett_messages";
 import { Accordions } from "./scripts/accordions";
 import Accessibility from "./scripts/accessibility";
 import { RecentSigners } from "./scripts/recent_signers";
+import { Gclid } from "./scripts/gclid";
 
 const options: Options = {
   applePay: false,
@@ -56,6 +57,7 @@ const options: Options = {
     new Accordions();
     new Accessibility();
     new RecentSigners();
+    new Gclid(App);
   },
   onResize: () => {
     updateBodyTitleHeight();

@@ -17,7 +17,7 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Tuesday, December 22, 2026 @ 14:12:39 ET
+ *  Date: Tuesday, December 22, 2026 @ 15:20:11 ET
  *  By: nick
  *  ENGrid styles: v0.28.14
  *  ENGrid scripts: v0.28.14
@@ -29496,9 +29496,56 @@ class RecentSigners {
     return table;
   }
 }
+;// ./src/scripts/gclid.ts
+
+
+
+const GCLID_FIELD_NAME = "supporter.NOT_TAGGED_8";
+const NO_GCLID_VALUE = "-";
+const GOOGLE_CLICK_COOKIE_NAME = "_gcl_aw";
+class Gclid {
+  constructor(app) {
+    _defineProperty(this, "app", void 0);
+    this.app = app;
+    this.sync();
+    EnForm.getInstance().onIntentSubmit.subscribe(() => this.sync());
+  }
+  sync() {
+    const value = this.getValue();
+    const existingFields = Array.from(document.querySelectorAll(`input[name="${GCLID_FIELD_NAME}"]`));
+    const field = existingFields[0] || this.app.createHiddenInput(GCLID_FIELD_NAME, value);
+    existingFields.slice(1).forEach(duplicate => {
+      this.hideField(duplicate);
+      duplicate.remove();
+    });
+    this.hideField(field);
+    this.app.setFieldValue(GCLID_FIELD_NAME, value, false);
+  }
+  getValue() {
+    return this.getUrlValue() || this.getCookieValue() || NO_GCLID_VALUE;
+  }
+  getUrlValue() {
+    return new URLSearchParams(window.location.search).get("gclid") || null;
+  }
+  getCookieValue() {
+    const value = get(GOOGLE_CLICK_COOKIE_NAME);
+    if (!value) return null;
+    const segments = value.split(".");
+    if (segments.length < 3 || segments[0] !== "GCL") return null;
+    return segments[segments.length - 1] || null;
+  }
+  hideField(field) {
+    field.type = "hidden";
+    field.closest(".en__field")?.classList.add("hide");
+    if (!field.id) return;
+    const label = document.querySelector(`label[for="${field.id}"]`);
+    if (label) label.hidden = true;
+  }
+}
 ;// ./src/index.ts
  // Uses ENGrid via NPM
 // import { Options, App } from "../../engrid/packages/scripts"; // Uses ENGrid via Visual Studio Workspace
+
 
 
 
@@ -29554,6 +29601,7 @@ const options = {
     new Accordions();
     new Accessibility();
     new RecentSigners();
+    new Gclid(App);
   },
   onResize: () => {
     updateBodyTitleHeight();
