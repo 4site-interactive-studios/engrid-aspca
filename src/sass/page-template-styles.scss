@@ -125,6 +125,35 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer]
 }
 
 [data-engrid-theme="aspca"] {
+  .showif-not-embedded {
+    display: none;
+  }
+  &:not([data-engrid-embedded]):not(#en__pagebuilder) {
+    .showif-embedded {
+      display: none;
+    }
+    .showif-not-embedded {
+      display: block;
+    }
+  }
+  &[data-engrid-embedded] {
+    .body-title,
+    .content-header,
+    .content-preFooter,
+    .content-footer,
+    .body-header,
+    .body-headerOutside,
+    .body-top,
+    .body-banner,
+    .body-bottom,
+    .body-footer {
+      display: none;
+    }
+    .body-main {
+      grid-column: pc-start / pc-end !important;
+      border: unset !important;
+    }
+  }
   &[data-highlight-required-fields] {
     .en__mandatory,
     .i-required .en__field,
@@ -267,6 +296,25 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer]
   }
   .en__pg__select {
     margin-right: 10px;
+  }
+
+  .show-possible-messages {
+    color: black;
+    text-decoration: underline;
+    // underline color:
+    text-decoration-color: var(--color_blue);
+    font-size: 19px;
+    line-height: 120%;
+    font-weight: 700;
+    font-family: var(--bold_font-family);
+    margin-bottom: 12px;
+    a,
+    a:hover,
+    a:focus,
+    a:visited {
+      color: black;
+      text-decoration: none;
+    }
   }
 
   .blue-box {
@@ -546,9 +594,13 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer]
 
     --ecard_thumnail-border-width: 4px;
 
-    .body-footerOutside,
-    .body-headerOutside {
-      display: block !important;
+    &:not(#en__pagebuilder):not([data-engrid-embedded])[data-engrid-no-body-headerOutside]
+      .en__component--advrow
+      .body-footerOutside,
+    &:not(#en__pagebuilder):not([data-engrid-embedded])[data-engrid-no-body-headerOutside]
+      .en__component--advrow
+      .body-headerOutside {
+      display: block;
     }
 
     .body-headerOutside {
@@ -615,7 +667,7 @@ body:not(#en__pagebuilder)[data-engrid-no-body-footer]
       }
     }
 
-    .content-preFooter {
+    &:not([data-engrid-embedded]) .content-preFooter {
       --h2_font-size: 40px;
       --h2_line-height: 120%;
       --h2_color: var(--color_orange);
