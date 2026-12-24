@@ -27,6 +27,7 @@ const localeStringTimeOptions = {
 module.exports = {
   entry: {
     engrid: "./src/index.ts",
+    "market-source": "./src/market-source.ts",
   },
   performance: {
     assetFilter: function (assetFilename) {
@@ -39,6 +40,7 @@ module.exports = {
   plugins: [
     new ForkTsCheckerWebpackPlugin(),
     new webpack.BannerPlugin({
+      exclude: /market-source/,
       banner: `
                ((((                                                        
          ((((((((                                                          
@@ -68,6 +70,17 @@ module.exports = {
  Created by 4Site Studios
  Come work with us or join our team, we would love to hear from you
  https://www.4sitestudios.com/en
+`,
+    }),
+    new webpack.BannerPlugin({
+      include: /market-source/,
+      banner: `4Site Market Source
+
+Date: ${new Date().toLocaleString(
+   "en-US",
+   localeStringDateOptions
+ )} @ ${new Date().toLocaleString("en-US", localeStringTimeOptions)} ET
+By: ${author}
 `,
     }),
   ],
