@@ -17,8 +17,8 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Tuesday, December 22, 2026 @ 15:17:58 ET
- *  By: nick
+ *  Date: Thursday, December 24, 2026 @ 05:54:41 ET
+ *  By: 4Site
  *  ENGrid styles: v0.28.14
  *  ENGrid scripts: v0.28.14
  *
@@ -28478,13 +28478,16 @@ class InformMethod {
 
 
 
-const GCLID_FIELD_NAME = "supporter.NOT_TAGGED_8";
-const NO_GCLID_VALUE = "-";
+
+// "Other 1" on the transaction record, so each gift keeps its own GCLID.
+// Engaging Networks doesn't record it on advocacy or data capture pages.
+const GCLID_FIELD_NAME = "transaction.othamt1";
 const GOOGLE_CLICK_COOKIE_NAME = "_gcl_aw";
 class Gclid {
   constructor(app) {
     _defineProperty(this, "app", void 0);
     this.app = app;
+    if (this.app.getPageType() !== "DONATION") return;
     this.sync();
     EnForm.getInstance().onIntentSubmit.subscribe(() => this.sync());
   }
@@ -28500,7 +28503,7 @@ class Gclid {
     this.app.setFieldValue(GCLID_FIELD_NAME, value, false);
   }
   getValue() {
-    return this.getUrlValue() || this.getCookieValue() || NO_GCLID_VALUE;
+    return this.getUrlValue() || this.getCookieValue() || "";
   }
   getUrlValue() {
     return new URLSearchParams(window.location.search).get("gclid") || null;
