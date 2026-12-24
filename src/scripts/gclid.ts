@@ -2,8 +2,9 @@ import type { App } from "@4site/engrid-scripts";
 import { EnForm } from "@4site/engrid-scripts";
 import * as cookie from "@4site/engrid-scripts/dist/cookie";
 
-const GCLID_FIELD_NAME = "supporter.NOT_TAGGED_8";
-const NO_GCLID_VALUE = "-";
+// "Other 1" on the transaction record, so each gift keeps its own GCLID.
+// Engaging Networks doesn't record it on advocacy or data capture pages.
+const GCLID_FIELD_NAME = "transaction.othamt1";
 const GOOGLE_CLICK_COOKIE_NAME = "_gcl_aw";
 
 export class Gclid {
@@ -11,6 +12,8 @@ export class Gclid {
 
   constructor(app: typeof App) {
     this.app = app;
+    if (this.app.getPageType() !== "DONATION") return;
+
     this.sync();
     EnForm.getInstance().onIntentSubmit.subscribe(() => this.sync());
   }
@@ -35,7 +38,7 @@ export class Gclid {
   }
 
   private getValue(): string {
-    return this.getUrlValue() || this.getCookieValue() || NO_GCLID_VALUE;
+    return this.getUrlValue() || this.getCookieValue() || "";
   }
 
   private getUrlValue(): string | null {
@@ -53,7 +56,7 @@ export class Gclid {
   }
 
   private hideField(field: HTMLInputElement): void {
-    field.type = "hidden";
+    field.type = "text";
     field.closest(".en__field")?.classList.add("hide");
 
     if (!field.id) return;
