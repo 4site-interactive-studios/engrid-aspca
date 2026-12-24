@@ -17,8 +17,8 @@
  *
  *  ENGRID PAGE TEMPLATE ASSETS
  *
- *  Date: Thursday, December 24, 2026 @ 05:54:48 ET
- *  By: 4Site
+ *  Date: Thursday, December 24, 2026 @ 10:33:57 ET
+ *  By: nick
  *  ENGrid styles: v0.28.14
  *  ENGrid scripts: v0.28.14
  *
@@ -29538,7 +29538,7 @@ class Gclid {
     return segments[segments.length - 1] || null;
   }
   hideField(field) {
-    field.type = "hidden";
+    field.type = "text";
     field.closest(".en__field")?.classList.add("hide");
     if (!field.id) return;
     const label = document.querySelector(`label[for="${field.id}"]`);

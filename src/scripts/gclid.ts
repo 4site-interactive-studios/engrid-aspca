@@ -56,7 +56,7 @@ export class Gclid {
   }
 
   private hideField(field: HTMLInputElement): void {
-    field.type = "hidden";
+    field.type = "text";
     field.closest(".en__field")?.classList.add("hide");
 
     if (!field.id) return;
