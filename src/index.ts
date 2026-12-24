@@ -6,6 +6,7 @@ import { customScript, updateBodyTitleHeight } from "./scripts/main";
 import { LegacySocialShare } from "./scripts/legacy_social_share";
 import { InformMethod } from "./scripts/inform_method";
 import { Gclid } from "./scripts/gclid";
+import { MarketSourceEN } from "./scripts/market_source_en";
 
 const options: Options = {
   applePay: false,
@@ -46,6 +47,7 @@ const options: Options = {
     new LegacySocialShare();
     new InformMethod(App);
     new Gclid(App);
+    new MarketSourceEN(App);
   },
   onResize: () => {
     updateBodyTitleHeight();
