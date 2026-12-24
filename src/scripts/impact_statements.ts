@@ -21,31 +21,47 @@ declare global {
 // currency symbol is optional: both "<AMOUNT>" and "$<AMOUNT>" are supported.
 const DEFAULT_IMPACT_STATEMENTS: ImpactStatementConfig[] = [
   {
-    amount: 100,
-    frequency: ["onetime", "monthly"],
-    message: "A $100 gift can help provide hoof care for a rescued horse.",
-  },
-  {
     amount: 1000,
-    frequency: ["onetime"],
+    frequency: ["onetime", "annual"],
     message:
       "$1,000 pays for a forensic exam with enrichment for 10 rescued cats.",
   },
   {
     amount: 250,
-    frequency: ["onetime"],
+    frequency: ["onetime", "annual"],
     message: "$250 pays for an X-ray for a dog at the Behavioral Rehab Center.",
   },
   {
+    amount: 100,
+    frequency: ["onetime", "monthly", "annual"],
+    message:
+      "A $100 can provide a forensic exam with enrichment for 10 rescued cats.",
+  },
+  {
     amount: 50,
-    frequency: ["onetime", "monthly"],
+    frequency: ["onetime", "monthly", "annual"],
     message: "$50 provides an animal's foster supplies for one month.",
   },
   {
-    amount: "other",
-    frequency: ["onetime", "monthly"],
-    message: "Your $<AMOUNT> gift helps make a big impact",
+    amount: 36,
+    frequency: ["monthly"],
+    message: "$36 can provide a week of meals for a rescued animal.",
   },
+  {
+    amount: 25,
+    frequency: ["onetime", "monthly", "annual"],
+    message: "$25 can provide an enrichment toy for a horse.",
+  },
+  {
+    amount: 19,
+    frequency: ["monthly"],
+    message: "$19 can provide toys for an animal in the ASPCA Adoption Center.",
+  },
+  // {
+  //   amount: "other",
+  //   frequency: ["onetime", "monthly"],
+  //   message: "Your $<AMOUNT> gift helps make a big impact",
+  // },
 ];
 
 export class ImpactStatements {
